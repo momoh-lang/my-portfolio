@@ -1,0 +1,304 @@
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLang, DICT } from '../i18n.jsx'
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
+
+const RainDropScene = lazy(() => import('../three/RainDropScene.jsx'))
+
+/* Rough duration for a line when speech is unavailable: ~2.7 words/sec + lead-in */
+function estimateDuration(text) {
+  const words = text.trim().split(/\s+/).length
+  return Math.max(2800, Math.round(words * 370) + 1400)
+}
+
+function useVoices() {
+  const [voices, setVoices] = useState([])
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return
+    const synth = window.speechSynthesis
+    const load = () => setVoices(synth.getVoices() || [])
+    load()
+    synth.addEventListener?.('voiceschanged', load)
+    return () => synth.removeEventListener?.('voiceschanged', load)
+  }, [])
+  return voices
+}
+
+export default function Story({ hasWebGL }) {
+  const { t, lang } = useLang()
+  const reduced = usePrefersReducedMotion()
+  const voices = useVoices()
+
+  const [narrationLang, setNarrationLang] = useState(lang)
+  const [index, setIndex] = useState(0)
+  const [status, setStatus] = useState('idle') // idle | playing | paused | ended
+  const [runId, setRunId] = useState(0)
+  const [showTranscript, setShowTranscript] = useState(false)
+  const root = useRef()
+
+  const synthAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window
+  const voice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(narrationLang))
+  const speechMode = synthAvailable && !!voice
+  const lines = (DICT[narrationLang] || DICT.en).story.lines
+  const isRTL = narrationLang === 'ar'
+
+  /* Stop and reset when the narration language changes */
+  useEffect(() => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    setStatus('idle')
+    setIndex(0)
+  }, [narrationLang])
+
+  /* Clean up any speech when the section unmounts */
+  useEffect(
+    () => () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+    },
+    []
+  )
+
+  /* One line at a time: speech when a voice exists, otherwise a timed subtitle */
+  useEffect(() => {
+    if (status !== 'playing') return
+    const text = lines[index]
+    if (!text) {
+      setStatus('ended')
+      return
+    }
+    let cancelled = false
+    let timer = null
+    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null
+
+    const advance = () => {
+      if (cancelled) return
+      if (index + 1 < lines.length) setIndex(index + 1)
+      else setStatus('ended')
+    }
+
+    if (speechMode && synth) {
+      synth.cancel()
+      const utt = new SpeechSynthesisUtterance(text)
+      utt.lang = narrationLang === 'ar' ? 'ar-SA' : 'en-US'
+      utt.voice = voice
+      utt.rate = 0.96
+      utt.pitch = 1
+      utt.onend = advance
+      utt.onerror = () => {
+        timer = setTimeout(advance, estimateDuration(text))
+      }
+      synth.speak(utt)
+      /* Safety net: some browsers never fire onend for cancelled utterances */
+      timer = setTimeout(() => {
+        try {
+          synth.cancel()
+        } catch {
+          /* no-op */
+        }
+        advance()
+      }, estimateDuration(text) * 2.4 + 5000)
+    } else {
+      timer = setTimeout(advance, estimateDuration(text))
+    }
+
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+      if (speechMode && synth) {
+        try {
+          synth.cancel()
+        } catch {
+          /* no-op */
+        }
+      }
+    }
+  }, [status, index, runId, narrationLang, speechMode, voice, lines])
+
+  /* Entrance reveal */
+  useEffect(() => {
+    if (!root.current || reduced) return
+    gsap.registerPlugin(ScrollTrigger)
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '[data-story-reveal]',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.9, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: root.current, start: 'top 75%', once: true } }
+      )
+    }, root)
+    return () => ctx.revert()
+  }, [reduced])
+
+  const start = () => {
+    setIndex(0)
+    setStatus('playing')
+    setRunId((r) => r + 1)
+  }
+  const toggle = () => {
+    if (status === 'idle' || status === 'ended') {
+      start()
+    } else if (status === 'playing') {
+      setStatus('paused')
+    } else {
+      setStatus('playing')
+      setRunId((r) => r + 1)
+    }
+  }
+  const controlLabel = status === 'playing' ? t.story.pause : status === 'paused' ? t.story.resume : t.story.play
+
+  return (
+    <section className="story section" id="story" ref={root}>
+      <div className="story-grid">
+        <div className="story-copy">
+          <div className="section-label" data-story-reveal>
+            <span className="rule" />
+            <span className="mono">{t.story.label}</span>
+          </div>
+          <h2 data-story-reveal>{t.story.title}</h2>
+          <p className="story-kicker" data-story-reveal>{t.story.kicker}</p>
+          <p className="section-sub" data-story-reveal>{t.story.sub}</p>
+
+          <div className="story-lang" data-story-reveal role="group" aria-label={t.story.narrationLang}>
+            <span className="mono">{t.story.narrationLang}</span>
+            <div className="seg">
+              <button
+                className={narrationLang === 'en' ? 'seg-btn active' : 'seg-btn'}
+                onClick={() => setNarrationLang('en')}
+                aria-pressed={narrationLang === 'en'}
+              >
+                English
+              </button>
+              <button
+                className={narrationLang === 'ar' ? 'seg-btn active' : 'seg-btn'}
+                onClick={() => setNarrationLang('ar')}
+                aria-pressed={narrationLang === 'ar'}
+                lang="ar"
+              >
+                العربية
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="story-stage" data-story-reveal>
+          <div className="drop-frame">
+            {hasWebGL ? (
+              <Suspense fallback={<DropIllustration />}>
+                <RainDropScene active={status === 'playing'} reduced={reduced} />
+              </Suspense>
+            ) : (
+              <DropIllustration />
+            )}
+            <div className="drop-halo" aria-hidden="true" />
+            {hasWebGL ? null : <p className="drop-fallback-note">{t.story.fallbackNote}</p>}
+          </div>
+
+          <div className="narration" aria-label={t.story.label}>
+            <div className="narration-head">
+              <span className="cc-badge" aria-hidden="true">CC</span>
+              <span className="mono narration-count">
+                {t.story.lineOf.replace('{n}', index + 1).replace('{total}', lines.length)}
+              </span>
+              <div className="narration-dots" aria-hidden="true">
+                {lines.map((_, i) => (
+                  <span key={i} className={i <= index ? 'dot-fill' : ''} />
+                ))}
+              </div>
+            </div>
+
+            <div
+              className={isRTL ? 'caption is-rtl' : 'caption'}
+              dir={isRTL ? 'rtl' : 'ltr'}
+              lang={narrationLang}
+              aria-live="polite"
+            >
+              {status === 'idle' ? t.story.sub : lines[index]}
+            </div>
+
+            <div className="narration-controls">
+              <button className="btn btn-solid btn-sm" onClick={toggle}>
+                <span className="label">{status === 'idle' ? t.story.start : controlLabel}</span>
+                {status === 'playing' ? (
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  </svg>
+                ) : (
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor" />
+                  </svg>
+                )}
+              </button>
+              <button
+                className="icon-btn"
+                onClick={start}
+                aria-label={t.story.replay}
+                title={t.story.replay}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 10a8 8 0 1 1 2.3 6.4M4 5v5h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button
+                className="text-btn"
+                onClick={() => setShowTranscript((s) => !s)}
+                aria-expanded={showTranscript}
+                aria-controls="story-transcript"
+              >
+                {showTranscript ? t.story.transcriptHide : t.story.transcript}
+              </button>
+            </div>
+
+            <p className="narration-note">
+              {speechMode ? t.story.muteNote : synthAvailable ? t.story.noVoice.replace('{lang}', narrationLang === 'ar' ? 'Arabic' : 'English') : t.story.unsupported}
+            </p>
+
+            {showTranscript && (
+              <ol className="transcript" id="story-transcript" dir={isRTL ? 'rtl' : 'ltr'} lang={narrationLang}>
+                {lines.map((line, i) => (
+                  <li key={line} className={i === index ? 'current' : ''}>
+                    <span className="transcript-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* Static drop used when WebGL is unavailable or while the 3D chunk loads */
+export function DropIllustration() {
+  return (
+    <svg className="drop-illustration" viewBox="0 0 260 300" role="img" aria-label="A glowing drop of water">
+      <defs>
+        <radialGradient id="dropBody" cx="38%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#e6fffb" stopOpacity="0.95" />
+          <stop offset="0.45" stopColor="#8ff0e4" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#3f73c9" stopOpacity="0.5" />
+        </radialGradient>
+        <linearGradient id="dropRim" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#d8fffa" />
+          <stop offset="1" stopColor="#7fa6f0" />
+        </linearGradient>
+        <radialGradient id="dropHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#79e6da" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#79e6da" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="130" cy="170" r="120" fill="url(#dropHalo)" />
+      <path
+        d="M130 22c0 0 74 96 74 160a74 74 0 0 1-148 0C56 118 130 22 130 22Z"
+        fill="url(#dropBody)"
+        stroke="url(#dropRim)"
+        strokeWidth="1.5"
+      />
+      <ellipse cx="106" cy="140" rx="14" ry="26" fill="#ffffff" opacity="0.35" transform="rotate(-16 106 140)" />
+      <circle cx="152" cy="196" r="6" fill="#eafffb" opacity="0.7" />
+      <circle cx="182" cy="96" r="3" fill="#b7fff4" opacity="0.8" />
+      <circle cx="74" cy="214" r="2.4" fill="#b7fff4" opacity="0.7" />
+    </svg>
+  )
+}

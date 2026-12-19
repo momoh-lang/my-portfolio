@@ -32,8 +32,8 @@ function Core({ mouse, scroll, reduced }) {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uCyan: { value: new THREE.Color('#7ce7ff') },
-      uViolet: { value: new THREE.Color('#a78bfa') },
+      uCyan: { value: new THREE.Color('#79e6da') },
+      uViolet: { value: new THREE.Color('#b7c4ff') },
       uScroll: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) }
     }),
@@ -55,8 +55,8 @@ function Core({ mouse, scroll, reduced }) {
   })
 
   return (
-    <mesh ref={mesh} position={[1.6, 0.1, 0]}>
-      <icosahedronGeometry args={[1.55, 8]} />
+    <mesh ref={mesh} position={[2.35, 0.15, 0]}>
+      <icosahedronGeometry args={[1.32, 8]} />
       <shaderMaterial
         ref={mat}
         uniforms={uniforms}
@@ -152,10 +152,10 @@ function OrbitRing({ mouse, reduced }) {
   })
 
   return (
-    <group ref={group} rotation={[0.35, 0, 0.25]} position={[1.6, 0.1, 0]}>
+    <group ref={group} rotation={[0.35, 0, 0.25]} position={[2.35, 0.15, 0]}>
       <instancedMesh ref={mesh} args={[undefined, undefined, COUNT]}>
         <tetrahedronGeometry args={[1, 0]} />
-        <meshBasicMaterial color="#9ad8ff" transparent opacity={0.85} />
+        <meshBasicMaterial color="#a8f4ec" transparent opacity={0.8} />
       </instancedMesh>
     </group>
   )
@@ -218,8 +218,8 @@ function Dust({ count = 900 }) {
           void main() {
             vec2 c = gl_PointCoord - 0.5;
             float d = 1.0 - smoothstep(0.0, 0.5, length(c));
-            vec3 cyan = vec3(0.486, 0.906, 1.0);
-            vec3 violet = vec3(0.655, 0.545, 0.98);
+            vec3 cyan = vec3(0.475, 0.902, 0.855);
+            vec3 violet = vec3(0.718, 0.769, 1.0);
             vec3 col = mix(cyan, violet, vSeed);
             gl_FragColor = vec4(col, d * 0.55);
           }
@@ -243,7 +243,7 @@ function CameraRig({ scroll, mouse, reduced }) {
     camera.position.y += (targetY + s * 0.4 - camera.position.y) * k
     const targetZ = 6.4 - s * 1.6
     camera.position.z += (targetZ - camera.position.z) * k
-    camera.lookAt(1.2, 0, 0)
+    camera.lookAt(2.0, 0, 0)
   })
   return null
 }
