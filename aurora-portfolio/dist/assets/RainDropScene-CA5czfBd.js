@@ -1,4 +1,4 @@
-import{j as e,r as s}from"./index-Dbo7hJ2_.js";import{b as x,C as h,u as m,A as f,O as g,V as y,L as M}from"./react-three-fiber.esm-Drz96c-7.js";function j(){return s.useMemo(()=>{const r=[[.015,.98],[.1,.84],[.23,.67],[.38,.46],[.52,.22],[.62,-.02],[.67,-.26],[.63,-.5],[.48,-.72],[.26,-.86],[.02,-.9]].map(([t,o])=>new y(t,o));return new M(r,72)},[])}const w=`
+import{j as e,r as s}from"./index-DY3niFUQ.js";import{b as x,C as h,u as m,A as f,O as g,V as y,L as M}from"./react-three-fiber.esm-C_Mp2J3w.js";function j(){return s.useMemo(()=>{const r=[[.015,.98],[.1,.84],[.23,.67],[.38,.46],[.52,.22],[.62,-.02],[.67,-.26],[.63,-.5],[.48,-.72],[.26,-.86],[.02,-.9]].map(([t,o])=>new y(t,o));return new M(r,72)},[])}const w=`
   uniform float uTime;
   varying vec3 vNormal;
   varying vec3 vView;

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLang, DICT } from '../i18n.jsx'
@@ -12,36 +12,108 @@ function estimateDuration(text) {
   return Math.max(2800, Math.round(words * 370) + 1400)
 }
 
+/* Voice ranking: Egyptian Arabic first, then US English, then quality hints */
+function scoreVoice(v, lang) {
+  const code = (v.lang || '').toLowerCase().replace('_', '-')
+  if (!code.startsWith(lang)) return -1
+  let score = 0
+  if (lang === 'ar') {
+    if (code.startsWith('ar-eg')) score += 100
+    else if (code.startsWith('ar-sa')) score += 30
+  } else {
+    if (code.startsWith('en-us')) score += 100
+    else if (code.startsWith('en-gb')) score += 40
+  }
+  const name = (v.name || '').toLowerCase()
+  if (name.includes('natural')) score += 25
+  if (name.includes('google')) score += 20
+  if (name.includes('enhanced') || name.includes('premium')) score += 15
+  if (name.includes('microsoft')) score += 10
+  if (v.localService) score += 3
+  if (v.default) score += 1
+  return score
+}
+
+function pickVoice(voices, lang) {
+  let best = null
+  let bestScore = 0
+  for (const v of voices) {
+    const s = scoreVoice(v, lang)
+    if (s > bestScore) {
+      bestScore = s
+      best = v
+    }
+  }
+  return best
+}
+
+/* End index of the word that starts at charIndex, used when charLength is 0 */
+function wordEnd(text, charIndex) {
+  const next = text.indexOf(' ', charIndex)
+  return (next === -1 ? text.length : next) - charIndex
+}
+
 function useVoices() {
   const [voices, setVoices] = useState([])
+  const refresh = () => {
+    if (!('speechSynthesis' in window)) return
+    const list = window.speechSynthesis.getVoices() || []
+    if (list.length) setVoices(list)
+  }
   useEffect(() => {
     if (!('speechSynthesis' in window)) return
     const synth = window.speechSynthesis
-    const load = () => setVoices(synth.getVoices() || [])
-    load()
-    synth.addEventListener?.('voiceschanged', load)
-    return () => synth.removeEventListener?.('voiceschanged', load)
+    refresh()
+    /* Chrome and Edge can fill the voice list late */
+    let tries = 0
+    const poll = setInterval(() => {
+      tries += 1
+      refresh()
+      if (tries > 20) clearInterval(poll)
+    }, 250)
+    const onChange = () => refresh()
+    synth.addEventListener?.('voiceschanged', onChange)
+    return () => {
+      clearInterval(poll)
+      synth.removeEventListener?.('voiceschanged', onChange)
+    }
   }, [])
-  return voices
+  return [voices, refresh]
 }
 
 export default function Story({ hasWebGL }) {
   const { t, lang } = useLang()
   const reduced = usePrefersReducedMotion()
-  const voices = useVoices()
+  const [voices, refreshVoices] = useVoices()
 
   const [narrationLang, setNarrationLang] = useState(lang)
   const [index, setIndex] = useState(0)
   const [status, setStatus] = useState('idle') // idle | playing | paused | ended
   const [runId, setRunId] = useState(0)
   const [showTranscript, setShowTranscript] = useState(false)
+  const [revealed, setRevealed] = useState(0)
   const root = useRef()
 
   const synthAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window
-  const voice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(narrationLang))
+  const voice = pickVoice(voices, narrationLang)
   const speechMode = synthAvailable && !!voice
   const lines = (DICT[narrationLang] || DICT.en).story.lines
   const isRTL = narrationLang === 'ar'
+  const langName = narrationLang === 'ar' ? t.story.voiceArabic : t.story.voiceEnglish
+
+  /* Caption split into words so the text can appear as the voice reaches it */
+  const words = useMemo(() => {
+    const text = lines[index] || ''
+    let pos = 0
+    return text
+      .split(/(\s+)/)
+      .filter(Boolean)
+      .map((tok) => {
+        const start = pos
+        pos += tok.length
+        return { tok, start, end: pos, space: /^\s+$/.test(tok) }
+      })
+  }, [lines, index])
 
   /* Stop and reset when the narration language changes */
   useEffect(() => {
@@ -68,7 +140,21 @@ export default function Story({ hasWebGL }) {
     }
     let cancelled = false
     let timer = null
+    let safety = null
+    let boundarySeen = false
     const synth = 'speechSynthesis' in window ? window.speechSynthesis : null
+    const duration = estimateDuration(text)
+    const started = Date.now()
+    const charsPerSecond = text.length / (duration / 1000)
+
+    setRevealed(0)
+
+    /* Fallback reveal: timed, used when the browser sends no boundary events */
+    const revealTimer = setInterval(() => {
+      if (cancelled || boundarySeen) return
+      const chars = Math.min(text.length, Math.ceil(((Date.now() - started) / 1000) * charsPerSecond))
+      setRevealed((r) => Math.max(r, chars))
+    }, 120)
 
     const advance = () => {
       if (cancelled) return
@@ -79,31 +165,44 @@ export default function Story({ hasWebGL }) {
     if (speechMode && synth) {
       synth.cancel()
       const utt = new SpeechSynthesisUtterance(text)
-      utt.lang = narrationLang === 'ar' ? 'ar-SA' : 'en-US'
+      utt.lang = voice.lang || (narrationLang === 'ar' ? 'ar-EG' : 'en-US')
       utt.voice = voice
       utt.rate = 0.96
       utt.pitch = 1
-      utt.onend = advance
+      utt.onboundary = (e) => {
+        boundarySeen = true
+        const len = e.charLength || wordEnd(text, e.charIndex)
+        setRevealed((r) => Math.max(r, e.charIndex + len))
+      }
+      utt.onend = () => {
+        if (cancelled) return
+        setRevealed(text.length)
+        advance()
+      }
       utt.onerror = () => {
-        timer = setTimeout(advance, estimateDuration(text))
+        if (cancelled) return
+        boundarySeen = false
+        timer = setTimeout(advance, duration)
       }
       synth.speak(utt)
       /* Safety net: some browsers never fire onend for cancelled utterances */
-      timer = setTimeout(() => {
+      safety = setTimeout(() => {
         try {
           synth.cancel()
         } catch {
           /* no-op */
         }
         advance()
-      }, estimateDuration(text) * 2.4 + 5000)
+      }, duration * 3 + 8000)
     } else {
-      timer = setTimeout(advance, estimateDuration(text))
+      timer = setTimeout(advance, duration)
     }
 
     return () => {
       cancelled = true
       if (timer) clearTimeout(timer)
+      if (safety) clearTimeout(safety)
+      clearInterval(revealTimer)
       if (speechMode && synth) {
         try {
           synth.cancel()
@@ -113,6 +212,34 @@ export default function Story({ hasWebGL }) {
       }
     }
   }, [status, index, runId, narrationLang, speechMode, voice, lines])
+
+  /* Stop the voice when the story leaves the screen or the page is left */
+  useEffect(() => {
+    const stop = () => {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+      setStatus((s) => (s === 'playing' ? 'paused' : s))
+    }
+    const onHide = () => {
+      if (document.hidden) stop()
+    }
+    const observer =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            ([entry]) => {
+              if (!entry.isIntersecting) stop()
+            },
+            { threshold: 0.05 }
+          )
+        : null
+    if (observer && root.current) observer.observe(root.current)
+    window.addEventListener('pagehide', stop)
+    document.addEventListener('visibilitychange', onHide)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('pagehide', stop)
+      document.removeEventListener('visibilitychange', onHide)
+    }
+  }, [])
 
   /* Entrance reveal */
   useEffect(() => {
@@ -129,6 +256,7 @@ export default function Story({ hasWebGL }) {
   }, [reduced])
 
   const start = () => {
+    refreshVoices()
     setIndex(0)
     setStatus('playing')
     setRunId((r) => r + 1)
@@ -211,7 +339,17 @@ export default function Story({ hasWebGL }) {
               lang={narrationLang}
               aria-live="polite"
             >
-              {status === 'idle' ? t.story.sub : lines[index]}
+              {status === 'idle'
+                ? t.story.sub
+                : words.map((w, i) =>
+                    w.space ? (
+                      <React.Fragment key={`${index}-${i}`}>{w.tok}</React.Fragment>
+                    ) : (
+                      <span key={`${index}-${i}`} className={status === 'ended' || w.end <= revealed ? 'w on' : 'w'}>
+                        {w.tok}
+                      </span>
+                    )
+                  )}
             </div>
 
             <div className="narration-controls">
@@ -249,7 +387,7 @@ export default function Story({ hasWebGL }) {
             </div>
 
             <p className="narration-note">
-              {speechMode ? t.story.muteNote : synthAvailable ? t.story.noVoice.replace('{lang}', narrationLang === 'ar' ? 'Arabic' : 'English') : t.story.unsupported}
+              {speechMode ? t.story.muteNote : synthAvailable ? t.story.noVoice.replace('{lang}', langName) : t.story.unsupported}
             </p>
 
             {showTranscript && (

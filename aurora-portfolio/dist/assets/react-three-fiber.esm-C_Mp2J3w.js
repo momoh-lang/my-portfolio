@@ -1,4 +1,4 @@
-import{r as je,g as sx,j as vi}from"./index-Dbo7hJ2_.js";/**
+import{r as je,g as sx,j as vi}from"./index-DY3niFUQ.js";/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT

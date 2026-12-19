@@ -837,6 +837,8 @@ main { position: relative; z-index: 1; }
   letter-spacing: -0.005em;
 }
 .caption.is-rtl { line-height: 1.85; }
+.caption .w { opacity: 0; transition: opacity 0.28s ease; }
+.caption .w.on { opacity: 1; }
 .narration-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .narration-note { margin-block-start: 14px; font-size: 0.68rem; color: var(--ink-faint); line-height: 1.6; }
 .transcript {

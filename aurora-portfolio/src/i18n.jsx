@@ -122,8 +122,9 @@ export const DICT = {
       transcriptHide: 'Hide transcript',
       progress: 'Story progress',
       lineOf: 'Line {n} of {total}',
-      noVoice:
-        'This device has no {lang} speech voice. The story still plays with timed subtitles.',
+      noVoice: 'This device has no {lang} voice. The story still plays with timed subtitles.',
+      voiceArabic: 'Arabic',
+      voiceEnglish: 'English',
       unsupported:
         'Your browser has no speech support. The story plays with timed subtitles instead.',
       muteNote: 'Narration uses your device voice. Subtitles stay in sync either way.',
@@ -325,7 +326,9 @@ export const DICT = {
       transcriptHide: 'إخفاء النص',
       progress: 'تقدم القصة',
       lineOf: 'السطر {n} من {total}',
-      noVoice: 'لا يوجد صوت ناطق بالعربية على هذا الجهاز. ستُعرض القصة بترجمة نصية موقوتة.',
+      noVoice: 'لا يوجد صوت ناطق بال{lang} على هذا الجهاز. ستُعرض القصة بترجمة نصية موقوتة.',
+      voiceArabic: 'عربية',
+      voiceEnglish: 'إنجليزية',
       unsupported: 'متصفحك لا يدعم النطق. ستُعرض القصة بترجمة نصية موقوتة.',
       muteNote: 'الرواية تستخدم صوت جهازك. الترجمة تبقى متزامنة في كل الحالات.',
       fallbackNote: 'الرسوم ثلاثية الأبعاد غير متاحة هنا، لذلك تظهر القطرة كرسم ثابت.',
