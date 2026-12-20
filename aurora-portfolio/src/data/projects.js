@@ -22,6 +22,10 @@ export const projects = [
       category: 'Business website',
       summary:
         'A clear corporate site for a technology company: what they build, proof of their work, and a direct path to a conversation.',
+      role:
+        'Design, front-end build',
+      purpose:
+        'Show how a technology company can explain its work in one clear visit.',
       problem:
         'Growing technology companies often look smaller online than they are. Visitors cannot tell what the company does, who it serves, or how to start a project.',
       solution:
@@ -39,6 +43,10 @@ export const projects = [
       category: 'موقع أعمال',
       summary:
         'موقع مؤسسي واضح لشركة تقنية: ماذا تبني، وكيف تُثبت عملها، ومسار مباشر للتواصل.',
+      role:
+        'التصميم وبناء الواجهة',
+      purpose:
+        'أن يُظهر كيف تشرح شركة تقنية عملها في زيارة واحدة واضحة.',
       problem:
         'كثير من الشركات التقنية الناشئة تبدو أصغر على الإنترنت مما هي عليه. لا يعرف الزائر ماذا تفعل الشركة، ولا لمن تقدم خدماتها، ولا كيف يبدأ مشروعًا.',
       solution:
@@ -68,6 +76,10 @@ export const projects = [
       category: 'Online store',
       summary:
         'A calm, premium storefront with a product catalogue, filters, a cart and a checkout flow that removes friction at every step.',
+      role:
+        'Design, storefront and checkout build',
+      purpose:
+        'Make buying on a phone quick and free of doubt about price and delivery.',
       problem:
         'Small brands lose sales when their store is slow, hard to browse on a phone, or unclear about price, delivery and returns.',
       solution:
@@ -85,6 +97,10 @@ export const projects = [
       category: 'متجر أونلاين',
       summary:
         'متجر هادئ وفخم مع كتالوج منتجات وفلاتر وسلة شراء ومسار دفع يزيل العوائق خطوة بخطوة.',
+      role:
+        'التصميم وبناء المتجر والدفع',
+      purpose:
+        'أن يكون الشراء من الهاتف سريعًا وواضحًا في السعر والتوصيل.',
       problem:
         'العلامات الصغيرة تخسر مبيعات عندما يكون متجرها بطيئًا، أو صعب التصفح على الهاتف، أو غامضًا في السعر والتوصيل والإرجاع.',
       solution:
@@ -114,6 +130,10 @@ export const projects = [
       category: 'Learning platform',
       summary:
         'A learning platform with course structure, lessons, progress tracking and a reading experience built for long sessions.',
+      role:
+        'Design, platform build',
+      purpose:
+        'Keep learners oriented, so they always know the next lesson.',
       problem:
         'Learners drop out when a course has no clear path, no sense of progress, and no way to return to where they stopped.',
       solution:
@@ -131,6 +151,10 @@ export const projects = [
       category: 'منصة تعلّم',
       summary:
         'منصة تعلّم ببنية دورات ودروس وتتبع تقدم وتجربة قراءة مصممة للجلسات الطويلة.',
+      role:
+        'التصميم وبناء المنصة',
+      purpose:
+        'أن يبقى المتعلم على مسار واضح، فيعرف الدرس التالي دائمًا.',
       problem:
         'يتوقف المتعلمون عن الإكمال عندما تفتقر الدورة إلى مسار واضح، أو إحساس بالتقدم، أو طريقة للعودة إلى نقطة التوقف.',
       solution:
@@ -160,6 +184,10 @@ export const projects = [
       category: 'Hospitality website',
       summary:
         'A warm, image-led site for a restaurant or cafe: menu, atmosphere, location and reservations in one short visit.',
+      role:
+        'Design, front-end build',
+      purpose:
+        'Answer three quick questions: what is on the menu, when you open, how to book.',
       problem:
         'Guests decide fast. If the menu, opening hours or booking route is hard to find on a phone, they go elsewhere.',
       solution:
@@ -177,6 +205,10 @@ export const projects = [
       category: 'موقع ضيافة',
       summary:
         'موقع دافئ قائم على الصور لمطعم أو مقهى: القائمة والأجواء والموقع والحجز في زيارة قصيرة واحدة.',
+      role:
+        'التصميم وبناء الواجهة',
+      purpose:
+        'الإجابة عن ثلاثة أسئلة سريعة: ماذا في القائمة، ومتى تفتحون، وكيف أحجز.',
       problem:
         'يقرر الضيوف بسرعة. إذا صعُب العثور على القائمة أو مواعيد العمل أو الحجز على الهاتف، يذهبون إلى مكان آخر.',
       solution:
@@ -206,6 +238,10 @@ export const projects = [
       category: 'Web application',
       summary:
         'A data dashboard that turns numbers into decisions: filters, live charts, comparison views and a readable dark interface.',
+      role:
+        'Design, data interface build',
+      purpose:
+        'Turn a spreadsheet of numbers into a view a team can act on.',
       problem:
         'Raw data in spreadsheets hides the answer. Teams waste time rebuilding the same report instead of acting on it.',
       solution:
@@ -223,6 +259,10 @@ export const projects = [
       category: 'تطبيق ويب',
       summary:
         'لوحة بيانات تحوّل الأرقام إلى قرارات: فلاتر، ورسوم حية، ومقارنات، وواجهة داكنة سهلة القراءة.',
+      role:
+        'التصميم وبناء واجهة البيانات',
+      purpose:
+        'تحويل جدول أرقام إلى عرض يستطيع الفريق التصرف بناءً عليه.',
       problem:
         'البيانات الخام في جداول لا تكشف الإجابة. تُهدر الفرق الوقت في إعادة بناء التقرير نفسه بدل التصرف بناءً عليه.',
       solution:
@@ -252,6 +292,10 @@ export const projects = [
       category: 'AI-powered web app',
       summary:
         'An AI workspace where a clear interface, streaming answers and visible sources keep the model useful and understandable.',
+      role:
+        'Design, interface build',
+      purpose:
+        'Keep an AI answer readable, sourced and easy to check.',
       problem:
         'AI tools often hide how an answer was produced. Users cannot trust, edit or verify the result.',
       solution:
@@ -269,6 +313,10 @@ export const projects = [
       category: 'تطبيق ويب بالذكاء الاصطناعي',
       summary:
         'مساحة عمل بالذكاء الاصطناعي بواجهة واضحة، وإجابات متدفقة، ومصادر ظاهرة تجعل النموذج مفيدًا ومفهومًا.',
+      role:
+        'التصميم وبناء الواجهة',
+      purpose:
+        'أن تبقى إجابة الذكاء الاصطناعي مقروءة وموثقة وسهلة التحقق.',
       problem:
         'أدوات الذكاء الاصطناعي كثيرًا ما تخفي كيف وصلت إلى الإجابة. لا يستطيع المستخدم أن يثق أو يعدّل أو يتحقق من النتيجة.',
       solution:

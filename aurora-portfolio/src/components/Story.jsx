@@ -94,6 +94,9 @@ export default function Story({ hasWebGL }) {
   const [revealed, setRevealed] = useState(0)
   const root = useRef()
 
+  /* Shared with the 3D character: speaking state, mouth energy, line index */
+  const talk = useRef({ speaking: false, pulse: 0, line: 0 })
+
   const synthAvailable = typeof window !== 'undefined' && 'speechSynthesis' in window
   const voice = pickVoice(voices, narrationLang)
   const speechMode = synthAvailable && !!voice
@@ -114,6 +117,22 @@ export default function Story({ hasWebGL }) {
         return { tok, start, end: pos, space: /^\s+$/.test(tok) }
       })
   }, [lines, index])
+
+  /* Keep the character in step with the narration state */
+  useEffect(() => {
+    talk.current.speaking = status === 'playing'
+    talk.current.line = index
+    if (status !== 'playing') talk.current.pulse = 0
+  }, [status, index])
+
+  /* Mouth energy: a soft, irregular pulse while a line is playing */
+  useEffect(() => {
+    if (status !== 'playing') return
+    const id = setInterval(() => {
+      talk.current.pulse = Math.max(talk.current.pulse * 0.7, 0.18 + Math.random() * 0.82)
+    }, 110)
+    return () => clearInterval(id)
+  }, [status])
 
   /* Stop and reset when the narration language changes */
   useEffect(() => {
@@ -167,10 +186,14 @@ export default function Story({ hasWebGL }) {
       const utt = new SpeechSynthesisUtterance(text)
       utt.lang = voice.lang || (narrationLang === 'ar' ? 'ar-EG' : 'en-US')
       utt.voice = voice
-      utt.rate = 0.96
-      utt.pitch = 1
+      utt.rate = 0.94
+      utt.pitch = 1.04
+      utt.onstart = () => {
+        talk.current.pulse = 1
+      }
       utt.onboundary = (e) => {
         boundarySeen = true
+        talk.current.pulse = 1
         const len = e.charLength || wordEnd(text, e.charIndex)
         setRevealed((r) => Math.max(r, e.charIndex + len))
       }
@@ -271,7 +294,6 @@ export default function Story({ hasWebGL }) {
       setRunId((r) => r + 1)
     }
   }
-  const controlLabel = status === 'playing' ? t.story.pause : status === 'paused' ? t.story.resume : t.story.play
 
   return (
     <section className="story section" id="story" ref={root}>
@@ -307,77 +329,66 @@ export default function Story({ hasWebGL }) {
           </div>
         </div>
 
-        <div className="story-stage" data-story-reveal>
-          <div className="drop-frame">
-            {hasWebGL ? (
-              <Suspense fallback={<DropIllustration />}>
-                <RainDropScene active={status === 'playing'} reduced={reduced} />
-              </Suspense>
-            ) : (
-              <DropIllustration />
-            )}
-            <div className="drop-halo" aria-hidden="true" />
-            {hasWebGL ? null : <p className="drop-fallback-note">{t.story.fallbackNote}</p>}
-          </div>
+        <div className="story-stage">
+          <div className="drop-scene" data-story-reveal>
+            <div className="drop-frame">
+              {hasWebGL ? (
+                <Suspense fallback={<DropIllustration />}>
+                  <RainDropScene active={status === 'playing'} speaking={status === 'playing'} talk={talk} reduced={reduced} />
+                </Suspense>
+              ) : (
+                <DropIllustration />
+              )}
+              <div className="drop-halo" aria-hidden="true" />
+              {hasWebGL ? null : <p className="drop-fallback-note">{t.story.fallbackNote}</p>}
+            </div>
 
-          <div className="narration" aria-label={t.story.label}>
-            <div className="narration-head">
-              <span className="cc-badge" aria-hidden="true">CC</span>
-              <span className="mono narration-count">
-                {t.story.lineOf.replace('{n}', index + 1).replace('{total}', lines.length)}
-              </span>
-              <div className="narration-dots" aria-hidden="true">
+            {/* The spoken line lives in the scene, not in a caption box */}
+            <div className="scene-caption" dir={isRTL ? 'rtl' : 'ltr'} lang={narrationLang} aria-live="polite">
+              <p className={status === 'idle' ? 'scene-line is-idle' : 'scene-line'}>
+                {status === 'idle'
+                  ? t.story.sceneHint
+                  : words.map((w, i) =>
+                      w.space ? (
+                        <React.Fragment key={`${index}-${i}`}>{w.tok}</React.Fragment>
+                      ) : (
+                        <span key={`${index}-${i}`} className={status === 'ended' || w.end <= revealed ? 'w on' : 'w'}>
+                          {w.tok}
+                        </span>
+                      )
+                    )}
+              </p>
+              <div className="scene-progress" aria-hidden="true">
                 {lines.map((_, i) => (
-                  <span key={i} className={i <= index ? 'dot-fill' : ''} />
+                  <span key={i} className={i <= index && status !== 'idle' ? 'is-on' : ''} />
                 ))}
               </div>
             </div>
 
-            <div
-              className={isRTL ? 'caption is-rtl' : 'caption'}
-              dir={isRTL ? 'rtl' : 'ltr'}
-              lang={narrationLang}
-              aria-live="polite"
-            >
-              {status === 'idle'
-                ? t.story.sub
-                : words.map((w, i) =>
-                    w.space ? (
-                      <React.Fragment key={`${index}-${i}`}>{w.tok}</React.Fragment>
-                    ) : (
-                      <span key={`${index}-${i}`} className={status === 'ended' || w.end <= revealed ? 'w on' : 'w'}>
-                        {w.tok}
-                      </span>
-                    )
-                  )}
-            </div>
-
-            <div className="narration-controls">
-              <button className="btn btn-solid btn-sm" onClick={toggle}>
-                <span className="label">{status === 'idle' ? t.story.start : controlLabel}</span>
+            <div className="scene-controls">
+              <button
+                className="scene-play"
+                onClick={toggle}
+                aria-label={status === 'playing' ? t.story.pause : status === 'paused' ? t.story.resume : t.story.start}
+              >
                 {status === 'playing' ? (
-                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="7" y="5" width="4" height="14" rx="1" fill="currentColor" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="7" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
+                    <rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor" />
                   </svg>
                 ) : (
-                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M7 4.5l12 7.5-12 7.5z" fill="currentColor" />
                   </svg>
                 )}
               </button>
-              <button
-                className="icon-btn"
-                onClick={start}
-                aria-label={t.story.replay}
-                title={t.story.replay}
-              >
+              <button className="scene-icon" onClick={start} aria-label={t.story.replay} title={t.story.replay}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M4 10a8 8 0 1 1 2.3 6.4M4 5v5h5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
               <button
-                className="text-btn"
+                className="scene-transcript"
                 onClick={() => setShowTranscript((s) => !s)}
                 aria-expanded={showTranscript}
                 aria-controls="story-transcript"
@@ -385,22 +396,22 @@ export default function Story({ hasWebGL }) {
                 {showTranscript ? t.story.transcriptHide : t.story.transcript}
               </button>
             </div>
-
-            <p className="narration-note">
-              {speechMode ? t.story.muteNote : synthAvailable ? t.story.noVoice.replace('{lang}', langName) : t.story.unsupported}
-            </p>
-
-            {showTranscript && (
-              <ol className="transcript" id="story-transcript" dir={isRTL ? 'rtl' : 'ltr'} lang={narrationLang}>
-                {lines.map((line, i) => (
-                  <li key={line} className={i === index ? 'current' : ''}>
-                    <span className="transcript-num">{String(i + 1).padStart(2, '0')}</span>
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ol>
-            )}
           </div>
+
+          <p className="narration-note">
+            {speechMode ? t.story.muteNote : synthAvailable ? t.story.noVoice.replace('{lang}', langName) : t.story.unsupported}
+          </p>
+
+          {showTranscript && (
+            <ol className="transcript" id="story-transcript" dir={isRTL ? 'rtl' : 'ltr'} lang={narrationLang}>
+              {lines.map((line, i) => (
+                <li key={line} className={i === index ? 'current' : ''}>
+                  <span className="transcript-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ol>
+          )}
         </div>
       </div>
     </section>
@@ -410,7 +421,7 @@ export default function Story({ hasWebGL }) {
 /* Static drop used when WebGL is unavailable or while the 3D chunk loads */
 export function DropIllustration() {
   return (
-    <svg className="drop-illustration" viewBox="0 0 260 300" role="img" aria-label="A glowing drop of water">
+    <svg className="drop-illustration" viewBox="0 0 260 300" role="img" aria-label="A glowing drop of water with a small face">
       <defs>
         <radialGradient id="dropBody" cx="38%" cy="30%" r="75%">
           <stop offset="0" stopColor="#e6fffb" stopOpacity="0.95" />
@@ -434,6 +445,15 @@ export function DropIllustration() {
         strokeWidth="1.5"
       />
       <ellipse cx="106" cy="140" rx="14" ry="26" fill="#ffffff" opacity="0.35" transform="rotate(-16 106 140)" />
+      <g className="drop-face">
+        <ellipse cx="108" cy="166" rx="11" ry="13" fill="#eafffb" />
+        <ellipse cx="152" cy="166" rx="11" ry="13" fill="#eafffb" />
+        <circle cx="109" cy="168" r="5.2" fill="#073039" />
+        <circle cx="153" cy="168" r="5.2" fill="#073039" />
+        <circle cx="111" cy="166" r="1.6" fill="#ffffff" />
+        <circle cx="155" cy="166" r="1.6" fill="#ffffff" />
+        <path d="M118 195q12 9 24 0" fill="none" stroke="#d8fffa" strokeWidth="2.6" strokeLinecap="round" />
+      </g>
       <circle cx="152" cy="196" r="6" fill="#eafffb" opacity="0.7" />
       <circle cx="182" cy="96" r="3" fill="#b7fff4" opacity="0.8" />
       <circle cx="74" cy="214" r="2.4" fill="#b7fff4" opacity="0.7" />
