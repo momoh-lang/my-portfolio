@@ -40,89 +40,90 @@ export const work = {
   titleTop: 'SELECTED',
   titleBottom: 'PROJECTS',
   intro:
-    'Each entry is a self-directed concept: a real interface design and front-end build used to explore a problem end to end. None of these are client projects.',
-  note: 'Concept — designed and built by me. No client work is claimed.'
+    'Real builds and live websites. Each entry states exactly what it is: a live site, a demo, or work still in development. No invented clients.',
+  note: 'All screenshots come from the live websites. DEV MASTER has no public build yet, so it carries no screenshot.'
 }
 
 export const projects = [
   {
-    id: 'technology-company',
+    id: 'nova',
     number: '01',
-    kind: 'corporate',
-    title: 'Technology Company',
-    category: 'Business website',
+    kind: 'nova',
+    title: 'NOVA',
+    titleLines: ['NOVA'],
+    category: 'Desktop AI companion — concept site',
     year: '2026',
-    status: 'Concept',
+    status: 'Live concept · in development',
+    accent: '#a98bff',
+    accentInk: '#120b26',
     summary:
-      'A corporate site that explains what a technology company builds, proves it, and opens one path to a conversation.',
-    objective:
-      'Make a growing company look as capable online as it is in the room.',
-    tech: ['React', 'Vite', 'CSS', 'Responsive']
+      'An Arabic-first announcement site for a desktop AI companion. The page says what the build already does and what is still only a plan. The launch date is not set.',
+    live: 'https://momoh-lang.github.io/Nova-official-website-/',
+    repo: 'https://github.com/momoh-lang/Nova-official-website-',
+    liveLabel: 'Open the NOVA site',
+    tall: 'projects/nova-tall.jpg',
+    mobile: 'projects/nova-mobile.jpg',
+    alt: 'The live NOVA website: dark violet hero with a white bear character and Arabic headline.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Arabic RTL']
   },
   {
-    id: 'ecommerce-store',
+    id: 'sayyed-kebda',
     number: '02',
-    kind: 'commerce',
-    title: 'Atelier Store',
-    category: 'Online store',
+    kind: 'kebda',
+    title: 'Sayyed Kebda',
+    titleLines: ['SAYYED', 'KEBDA'],
+    category: 'Restaurant menu site — Arabic',
     year: '2026',
-    status: 'Concept',
+    status: 'Live demo · unofficial prototype',
+    accent: '#f04b2f',
+    accentInk: '#160603',
     summary:
-      'A calm storefront: a catalogue that filters fast, a cart that remembers, and a checkout that removes doubt.',
-    objective: 'Make buying on a phone quick and clear.',
-    tech: ['React', 'Vite', 'Node.js', 'MongoDB']
+      'A menu and story page for a kebab shop in Shubra El Kheima. The page states that it is an unofficial demo: dishes, prices and the address stay illustrative until the owner confirms them.',
+    live: 'https://sayyed-kebda-demo.m56038918.workers.dev/',
+    liveLabel: 'Open the live demo',
+    tall: 'projects/kebda-tall.jpg',
+    mobile: 'projects/kebda-mobile.jpg',
+    alt: 'The live Sayyed Kebda demo: full-bleed grilled food photo with a red Arabic headline.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'WhatsApp order']
   },
   {
-    id: 'education-platform',
+    id: 'gym-bro',
     number: '03',
-    kind: 'education',
-    title: 'Course Platform',
-    category: 'Learning platform',
+    kind: 'gymbro',
+    title: 'GYM-BRO',
+    titleLines: ['GYM', 'BRO'],
+    category: 'Workout PWA — Arabic & English',
     year: '2026',
-    status: 'Concept',
+    status: 'Live app · installable',
+    accent: '#c9f24e',
+    accentInk: '#101505',
     summary:
-      'A learning platform where the next lesson is always obvious and progress is always visible.',
-    objective: 'Keep learners oriented from lesson one to lesson forty.',
-    tech: ['React', 'Vite', 'REST APIs', 'CSS']
+      'A workout guide for beginners: 147 exercises with photos and steps, seven training plans, a training log and offline use after the first visit. Arabic and English.',
+    live: 'https://momoh-lang.github.io/GYM-BRO-/',
+    repo: 'https://github.com/momoh-lang/GYM-BRO-',
+    liveLabel: 'Open GYM-BRO',
+    tall: 'projects/gymbro-tall.jpg',
+    mobile: 'projects/gymbro-mobile.jpg',
+    alt: 'The live GYM-BRO app: dark green hero with a lime call to action and Arabic headline.',
+    tech: ['JavaScript', 'PWA', 'Service worker', 'Offline']
   },
   {
-    id: 'restaurant-cafe',
+    id: 'dev-master',
     number: '04',
-    kind: 'restaurant',
-    title: 'Kin & Table',
-    category: 'Hospitality website',
+    kind: 'devmaster',
+    title: 'DEV MASTER',
+    titleLines: ['DEV', 'MASTER'],
+    category: 'Programming education platform',
     year: '2026',
-    status: 'Concept',
+    status: 'In development · no public build',
+    accent: '#67b8ff',
+    accentInk: '#04121f',
     summary:
-      'A warm, image-led site for a restaurant: menu, atmosphere, location and a reservation in two taps.',
-    objective: 'Answer three questions fast: what, when, how to book.',
-    tech: ['React', 'Vite', 'CSS', 'GSAP']
-  },
-  {
-    id: 'interactive-dashboard',
-    number: '05',
-    kind: 'dashboard',
-    title: 'Signal Dashboard',
-    category: 'Web application',
-    year: '2026',
-    status: 'Concept',
-    summary:
-      'A data dashboard that turns rows of numbers into a view a team can act on in one glance.',
-    objective: 'Replace the weekly rebuilt report with a live view.',
-    tech: ['React', 'Vite', 'REST APIs', 'CSS']
-  },
-  {
-    id: 'ai-platform',
-    number: '06',
-    kind: 'ai',
-    title: 'Prompt Workspace',
-    category: 'AI-powered app',
-    year: '2026',
-    status: 'Concept',
-    summary:
-      'An AI workspace where streaming answers, visible sources and one task per screen keep the model useful.',
-    objective: 'Make an AI answer readable, checkable and editable.',
-    tech: ['React', 'Vite', 'Node.js', 'LLM APIs']
+      'A programming education platform I am building. There is no public link or screenshot yet, so this entry claims neither a finished product nor a demo.',
+    live: null,
+    repo: null,
+    liveLabel: null,
+    tech: ['Stack not public yet']
   }
 ]
 

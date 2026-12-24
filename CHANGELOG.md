@@ -1,5 +1,32 @@
 # Changelog
 
+## 24 December 2026 — Real projects and the reference opening
+
+### Changed
+
+- Project showcase rebuilt around four real entries: NOVA, Sayyed Kebda, GYM-BRO
+  and DEV MASTER. Each shows its exact status: live concept, live demo, live app or
+  in development.
+- Large screenshots captured from the live sites replace every CSS mock-up. Hover pans
+  the real page; a mobile screenshot sits in a phone frame on desktop and becomes the
+  main image at 620 px and below.
+- Every project has its own accent colour, alternating layout, oversized title and
+  outlined number. Links point to the live site and repository where they exist.
+- The opening now follows the reference: a cream curtain with a diagonal seam splits
+  away, the giant name rises through a mask, the photo zooms in, then the signature,
+  intro, buttons and contacts appear.
+- Tablet layout shows the desktop screenshot; the mobile screenshot is used only on
+  phones. Mobile scroll parallax on the name was removed to stop clipping.
+
+### Added
+
+- `scripts/capture-projects.mjs` — Playwright capture of the live projects.
+- `public/projects/` — desktop, tall and mobile screenshots of the three live sites.
+
+### Removed
+
+- `ConceptFrame.jsx`, all mock-up CSS, six invented concept projects and their copy.
+
 ## 24 December 2026 — Visual redesign to match the reference video
 
 Rebuilt the layout against the supplied TikTok reference (16 s, 1024×576).

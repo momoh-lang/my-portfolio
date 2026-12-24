@@ -41,16 +41,45 @@ function Icon({ name }) {
 
 export default function Hero() {
   const [loaded, setLoaded] = useState(false)
-  const panelRef = useRef(null)
+  const heroRef = useRef(null)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setLoaded(true))
     return () => cancelAnimationFrame(id)
   }, [])
 
+  // Slow depth on scroll: the name falls, the photo drifts. Matches the
+  // reference where the camera settles after the curtain opens.
+  useEffect(() => {
+    const section = heroRef.current
+    if (!section) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = Math.min(window.scrollY, window.innerHeight)
+      section.style.setProperty('--shift', y.toFixed(1))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
   return (
-    <section id="home" className="hero">
-      <div className={`hero-panel ${loaded ? 'is-in' : ''}`} ref={panelRef}>
+    <section id="home" className="hero" ref={heroRef}>
+      <div className="hero-sky" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i />
+      </div>
+
+      <div className={`hero-panel ${loaded ? 'is-in' : ''}`}>
         <img
           className="hero-photo"
           src={`${import.meta.env.BASE_URL}hero-room.jpg`}
@@ -102,8 +131,8 @@ export default function Hero() {
         </div>
 
         <h1 className="hero-name">
-          <span>MOHAMED</span>
-          <span>HAFEZ</span>
+          <span className="name-mask"><span>MOHAMED</span></span>
+          <span className="name-mask"><span>HAFEZ</span></span>
         </h1>
       </div>
 

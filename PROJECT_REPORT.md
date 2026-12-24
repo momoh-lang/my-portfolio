@@ -6,6 +6,90 @@ Live site: https://momoh-lang.github.io/my-portfolio/
 
 ---
 
+# Visual correction and real projects (24 December 2026, final round)
+
+## What was wrong
+
+- Project previews were CSS mock-ups (fake browser chrome, skeleton rows, charts).
+  They showed generic work and never the real sites.
+- Every preview used the same violet composition, with a planet in the old frames.
+- The opening was a short violet loader, not the diagonal cream curtain and staged
+  reveal in the reference.
+
+## Reference opening, read frame by frame
+
+The artifact “Reference study” holds a 16 s screen recording of the reference site.
+Frames were read at 0, 0.3, 0.6, 1.0, 1.5, 2.2, 3.5, 5, 6, 7, 8.5, 10, 12 and 15 s.
+
+| Time | Screen |
+| --- | --- |
+| 0.0 s | Black room, faint stars, browser chrome over the page. |
+| 0.3–1.5 s | A cream/olive panel with hard diagonal edges covers the viewport. |
+| 1.5–2.2 s | The panel splits away on the diagonal. No page content is readable yet. |
+| 2.2 s | The giant name rises from the bottom-right and is clipped by the screen edge. |
+| 2.5–3.5 s | The inset hero photo scales in, the top bar, signature and controls follow. |
+| 3.5–16 s | The hero settles; the name moves with the scroll; services scroll in below. |
+
+Element order used on this site: curtain → top bar → giant name (masked rise) →
+hero photo (slow zoom) → signature → intro, CTAs and contact buttons.
+
+## Implemented
+
+### Opening
+
+- `Loader.jsx` is now a cream (`#d9d2b6`) curtain split along a diagonal seam. It
+  splits at 220 ms, finishes at about 1.4 s and removes itself at 1.75 s.
+- `Hero.jsx` renders the giant name inside overflow masks. The two lines rise with a
+  0.12 s stagger, after the curtain starts to open.
+- The photo zooms from 1.07 to 1, the top bar drops in, the signature fades up, then
+  the intro, buttons and social links arrive. A star layer sits behind the panel.
+- Scroll parallax moves the giant name on desktop only.
+- Reduced motion skips the curtain and shows the final state.
+
+### Projects
+
+Four real entries replace six concepts:
+
+| Project | Status shown | Source |
+| --- | --- | --- |
+| NOVA | Live concept · in development | momoh-lang.github.io/Nova-official-website-/ |
+| Sayyed Kebda | Live demo · unofficial prototype | sayyed-kebda-demo.m56038918.workers.dev |
+| GYM-BRO | Live app · installable | momoh-lang.github.io/GYM-BRO-/ |
+| DEV MASTER | In development · no public build | no public link was supplied |
+
+- Screenshots were captured from the live sites with Playwright
+  (`scripts/capture-projects.mjs`) and stored in `public/projects/`.
+- Every screenshot is shown in a landscape window; hovering pans down the real page.
+- A real mobile screenshot appears in a phone frame on desktop, and replaces the
+  desktop image on screens 620 px and narrower.
+- Each project has its own accent colour, alternating column order, an oversized title
+  and an oversized outlined number. Links open the live site and the repository.
+- DEV MASTER has no screenshot and no link, because no public build exists. It uses a
+  typographic cover that says so. Nothing claims it is finished.
+- `ConceptFrame.jsx` and all mock-up CSS were deleted.
+- Spacekit stays only in the small band between Projects and About.
+
+## Checks run
+
+- `bun run build` — passed, 48 modules, no warnings.
+- Chromium at 1440, 1366, 768, 390 and 360 px: zero horizontal overflow, zero page errors.
+- Opening frames captured at slowed animation speed show the closed curtain, the
+  diagonal split, the masked name rise and the settled hero.
+- The 390 px hero was measured: the name ends inside the panel (no clipping), and the
+  mobile parallax was disabled after a scroll check showed it pushing the name out.
+- All five project and repository links return HTTP 200.
+- Mobile presentation of all three live sites was captured and reviewed.
+
+## Not verified
+
+- Firefox and Safari were not tested.
+- iPhone Safari rendering was not tested on real hardware.
+- The DEV MASTER platform could not be inspected: no URL or repository was provided.
+- The 16 s reference clip shows only the hero and services; other sections keep the
+  same visual language but have no direct reference frames.
+
+---
+
 # Deployment fix (24 December 2026, later the same day)
 
 ## Root cause
