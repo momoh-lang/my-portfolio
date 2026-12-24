@@ -1,32 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
-    <radialGradient id="g1" cx="78%" cy="42%" r="55%">
-      <stop offset="0" stop-color="#79e6da" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#79e6da" stop-opacity="0"/>
+    <radialGradient id="neb" cx="76%" cy="38%" r="62%">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#3a1f7a" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#04030a" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="g2" cx="20%" cy="90%" r="60%">
-      <stop offset="0" stop-color="#b7c4ff" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#b7c4ff" stop-opacity="0"/>
+    <radialGradient id="planet" cx="34%" cy="28%" r="74%">
+      <stop offset="0" stop-color="#ded4ff"/>
+      <stop offset="0.32" stop-color="#a184f7"/>
+      <stop offset="0.62" stop-color="#5c3ec4"/>
+      <stop offset="0.86" stop-color="#2a1857"/>
+      <stop offset="1" stop-color="#0d0719"/>
     </radialGradient>
-    <linearGradient id="drop" x1="870" y1="150" x2="870" y2="470" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e6fffb"/>
-      <stop offset="0.5" stop-color="#8ff0e4"/>
-      <stop offset="1" stop-color="#4f7fd6"/>
+    <linearGradient id="name" x1="80" y1="300" x2="720" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c9bcff"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#060709"/>
-  <rect width="1200" height="630" fill="url(#g1)"/>
-  <rect width="1200" height="630" fill="url(#g2)"/>
-  <circle cx="870" cy="310" r="230" fill="none" stroke="#b7fff4" stroke-opacity="0.18"/>
-  <circle cx="870" cy="310" r="280" fill="none" stroke="#b7fff4" stroke-opacity="0.08"/>
-  <path d="M870 140c0 0 92 122 92 200a92 92 0 0 1-184 0c0-78 92-200 92-200Z" fill="url(#drop)" fill-opacity="0.92"/>
-  <ellipse cx="838" cy="292" rx="16" ry="30" fill="#ffffff" fill-opacity="0.35" transform="rotate(-16 838 292)"/>
-  <circle cx="912" cy="380" r="7" fill="#eafffb" fill-opacity="0.7"/>
-  <circle cx="965" cy="212" r="4" fill="#b7fff4" fill-opacity="0.8"/>
-  <circle cx="770" cy="418" r="3" fill="#b7fff4" fill-opacity="0.7"/>
-  <text x="80" y="150" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="6" fill="#79e6da">WEB DEVELOPER</text>
-  <text x="76" y="270" font-family="Space Grotesk, Arial, sans-serif" font-size="92" font-weight="600" fill="#eff2f4">Mohamed</text>
-  <text x="76" y="360" font-family="Space Grotesk, Arial, sans-serif" font-size="92" font-weight="600" fill="#eff2f4">Hafez</text>
-  <text x="80" y="430" font-family="Space Grotesk, Arial, sans-serif" font-size="28" fill="#9aa5ad">Modern websites and web apps, built to earn trust.</text>
-  <text x="80" y="540" font-family="JetBrains Mono, monospace" font-size="18" letter-spacing="3" fill="#5f6a72">REACT · THREE.JS · ENGLISH / ARABIC</text>
+
+  <rect width="1200" height="630" fill="#04030a"/>
+  <rect width="1200" height="630" fill="url(#neb)"/>
+
+  <g fill="#ffffff">
+    <circle cx="120" cy="90" r="1.6" opacity="0.8"/>
+    <circle cx="300" cy="160" r="1.2" opacity="0.6"/>
+    <circle cx="480" cy="64" r="1.8" opacity="0.7"/>
+    <circle cx="640" cy="200" r="1.2" opacity="0.5"/>
+    <circle cx="900" cy="120" r="1.6" opacity="0.8"/>
+    <circle cx="1080" cy="210" r="1.2" opacity="0.6"/>
+    <circle cx="1140" cy="70" r="1.8" opacity="0.7"/>
+    <circle cx="760" cy="540" r="1.4" opacity="0.6"/>
+    <circle cx="220" cy="560" r="1.2" opacity="0.5"/>
+    <circle cx="520" cy="500" r="1.6" opacity="0.6"/>
+  </g>
+
+  <circle cx="900" cy="330" r="250" fill="url(#planet)"/>
+  <ellipse cx="900" cy="330" rx="352" ry="86" fill="none" stroke="#a78bff" stroke-opacity="0.42" stroke-width="3" transform="rotate(-18 900 330)"/>
+  <circle cx="900" cy="330" r="266" fill="none" stroke="#cbbcff" stroke-opacity="0.18" stroke-width="2"/>
+
+  <text x="80" y="150" font-family="JetBrains Mono, monospace" font-size="19" letter-spacing="6" fill="#a78bff">WEB DEVELOPER · 2026</text>
+  <text x="76" y="286" font-family="Space Grotesk, Arial, sans-serif" font-size="96" font-weight="600" letter-spacing="-4" fill="url(#name)">MOHAMED</text>
+  <text x="76" y="368" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="88" fill="#a78bff">Hafez</text>
+  <text x="80" y="452" font-family="Space Grotesk, Arial, sans-serif" font-size="27" fill="#b8b0d4">Fast, cinematic websites and web applications.</text>
+  <text x="80" y="556" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="3" fill="#6d6688">REACT · THREE.JS · MOTION WITH PURPOSE</text>
 </svg>

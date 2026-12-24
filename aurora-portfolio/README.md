@@ -1,7 +1,7 @@
 # Mohamed Hafez — Portfolio
 
-A cinematic, bilingual (English / Arabic) portfolio for Mohamed Hafez, Web Developer.
-Built with **React 18 · Three.js · React Three Fiber · Vite**.
+A cinematic, space-inspired portfolio for Mohamed Hafez, Web Developer.
+Built with **React 18 · Spacekit.js · Vite**.
 
 ## Quick start
 
@@ -16,64 +16,41 @@ npm run preview   # preview the production build
 
 ```
 src/
-├── App.jsx                    # shell: lazy 3D, scroll progress, WebGL fallback, skip link
-├── main.jsx                   # React root
-├── i18n.jsx                   # EN/AR dictionary + LanguageProvider (dir + localStorage key "mh-lang")
-├── styles.css                 # design system: tokens, type, RTL, reduced motion, breakpoints
-├── data/
-│   ├── site.js                # profile, links, skill groups
-│   └── projects.js            # six concept projects (EN + AR)
-├── three/
-│   ├── HeroCanvas.jsx         # lazy wrapper for the hero scene
-│   ├── HeroScene.jsx          # hero WebGL background
-│   └── RainDropScene.jsx      # the rain-drop character
+├── App.jsx                 # shell: loader, cursor, nav, sections, scroll reveal
+├── main.jsx                # React root
+├── styles.css              # design system: tokens, type, layout, motion, breakpoints
+├── data/content.js         # every word and link on the site
+├── lib/spaceTextures.js    # procedural skybox + planet textures (no image assets)
+├── space/SpaceStage.jsx    # Spacekit.js simulation (lazy, desktop only)
+├── hooks/                  # reduced motion, scroll reveal, active section
 └── components/
-    ├── TopBar.jsx             # nav, scrollspy, language toggle, mobile menu
-    ├── Hero.jsx               # name, headline, CTAs, stats
-    ├── Projects.jsx           # six large project rows + case study panels
-    ├── ProjectPreview.jsx     # CSS/DOM UI sketches (no fake screenshots)
-    ├── Services.jsx           # services + process + CTA
-    ├── Story.jsx              # drop narration: voice/speech synthesis, captions, transcript
-    ├── About.jsx              # bio, facts, principles, skills
-    └── Contact.jsx            # real contact channels + footer
+    ├── Nav.jsx             # fixed nav, scrollspy, mobile panel
+    ├── Hero.jsx            # hero copy + stage + marquee
+    ├── Work.jsx            # six large concept projects
+    ├── ConceptFrame.jsx    # markup mock-ups used inside project frames
+    ├── About.jsx           # bio, facts, principles
+    ├── Services.jsx        # five services
+    ├── Tech.jsx            # interactive technology orbit
+    ├── Contact.jsx         # email, WhatsApp, GitHub + footer
+    ├── Loader.jsx          # short entry transition
+    └── Cursor.jsx          # pointer dot for fine-pointer devices
 ```
 
 ## How to edit
 
-**Add a project** — add an object to `src/data/projects.js`:
-
-```js
-{
-  id: 'unique-id',
-  kind: 'commerce',        // corporate | commerce | education | restaurant | dashboard | ai
-  accent: '#79e6da',
-  tech: ['React', 'Vite'],
-  demoUrl: null,           // only a real URL — the button appears only if set
-  repoUrl: null,
-  preview: null,           // path to a real screenshot in /public if you have one
-  en: { title, tagline, summary, problem, solution, features: [], caseStudy },
-  ar: { title, tagline, summary, problem, solution, features: [], caseStudy }
-}
-```
-
-The section order follows this array. Keep both languages filled.
-
-**Update personal info** — `src/data/site.js` (name, email, WhatsApp, GitHub) and the
-matching strings in `src/i18n.jsx`.
-
-**Change a narration line** — `story.lines` in `src/i18n.jsx`. Each line needs `en` and `ar`.
-The narration uses the browser speech synthesis API. When the browser has no voice for the
-selected language, the captions advance on a timed estimate and the UI says so.
-
-**Change the palette** — CSS variables at the top of `src/styles.css`, mirrored in the
-material colours of `src/three/HeroScene.jsx` and `RainDropScene.jsx`.
+- **Text and links** live in `src/data/content.js`.
+- **Colours and type** are CSS variables at the top of `src/styles.css`.
+- **The 3D scene** is `src/space/SpaceStage.jsx`; its textures are generated in
+  `src/lib/spaceTextures.js`, so the site makes no external asset requests.
+- **Projects** are entries in the `projects` array. They are all concepts. When a real
+  build and a live URL exist, set `demoUrl` on that entry and add a link in `Work.jsx`.
 
 ## Engineering notes
 
-- Three.js is split into its own chunk; the hero scene loads lazily.
-- WebGL check with a CSS fallback backdrop.
-- `prefers-reduced-motion` respected in CSS and in the 3D scenes.
-- RTL/LTR use logical properties; the language choice is saved in `localStorage`.
-- SEO: title, description, OpenGraph, Twitter, JSON-LD Person, favicon, OG image.
-- No fake clients, testimonials, awards or demo links. All six projects are marked
-  "Concept / In development".
+- Spacekit.js is its own chunk (about 196 kB gzip) and loads only on wide screens with
+  WebGL and without reduced-motion.
+- Narrow screens, reduced motion and browsers without WebGL get a CSS sky and planet,
+  so the hero never depends on the 3D engine.
+- The simulation stops when the tab is hidden and renders only while in the viewport.
+- `prefers-reduced-motion` is respected in CSS and in the scene choice.
+- No fake clients, testimonials or demo links. Every project is labelled “Concept”.

@@ -1,129 +1,121 @@
-import React, { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { useLang } from '../i18n.jsx'
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { hero, marquee, profile } from '../data/content.js'
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 
-/* Split headline into words for a staggered mask reveal */
-function RevealWords({ text, className, delay = 0, play }) {
-  const ref = useRef()
-  useEffect(() => {
-    if (!ref.current || !play) return
-    const words = ref.current.querySelectorAll('.word')
-    const tween = gsap.fromTo(
-      words,
-      { yPercent: 115, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 1, stagger: 0.05, delay, ease: 'power4.out' }
+const SpaceStage = lazy(() => import('../space/SpaceStage.jsx'))
+
+function hasWebGL() {
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(
+      window.WebGLRenderingContext &&
+      (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'))
     )
-    return () => tween.kill()
-  }, [play, delay, text])
+  } catch {
+    return false
+  }
+}
+
+/** Decides between the real simulation and the CSS sky. */
+export function HeroStage() {
+  const reduced = usePrefersReducedMotion()
+  const [webgl] = useState(hasWebGL)
+  const [wide, setWide] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 900px)').matches
+  )
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia('(min-width: 900px)')
+    const onChange = () => setWide(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  const live = webgl && wide && !reduced
 
   return (
-    <span className={`line ${className || ''}`} ref={ref}>
-      {text.split(' ').map((w, i) => (
-        <span className="word" key={i}>
-          {w}&nbsp;
-        </span>
-      ))}
-    </span>
+    <div
+      className={`hero-stage ${ready ? 'is-ready' : ''} ${live ? '' : 'is-fallback'}`}
+      aria-hidden="true"
+    >
+      <div className="hero-sky" />
+      <div className="hero-planet" />
+      <div className="hero-vignette" />
+      {live && (
+        <Suspense fallback={null}>
+          <SpaceStage onReady={() => setReady(true)} />
+        </Suspense>
+      )}
+      <div className="hero-grain" />
+    </div>
   )
 }
 
-export default function Hero({ play }) {
-  const { t } = useLang()
-  const reduced = usePrefersReducedMotion()
-  const root = useRef()
-  const ctaRef = useRef()
-
-  useEffect(() => {
-    if (!root.current) return
-    const ctx = gsap.context(() => {
-      if (!play) return
-      gsap.fromTo('[data-hero="kicker"]', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.1, ease: 'power3.out' })
-      gsap.fromTo('[data-hero="intro"]', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.75, ease: 'power3.out' })
-      gsap.fromTo('[data-hero="actions"] > *', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.09, delay: 0.95, ease: 'power3.out' })
-      gsap.fromTo('[data-hero="meta"]', { opacity: 0 }, { opacity: 1, duration: 1, delay: 1.35 })
-      gsap.fromTo('[data-hero="hint"]', { opacity: 0 }, { opacity: 1, duration: 1, delay: 1.6 })
-    }, root)
-    return () => ctx.revert()
-  }, [play])
-
-  /* Magnetic primary CTA (pointer devices only) */
-  useEffect(() => {
-    const el = ctaRef.current
-    if (!el || reduced) return
-    const onMove = (e) => {
-      const r = el.getBoundingClientRect()
-      const dx = e.clientX - (r.left + r.width / 2)
-      const dy = e.clientY - (r.top + r.height / 2)
-      gsap.to(el, { x: dx * 0.2, y: dy * 0.24, duration: 0.4, ease: 'power3.out' })
-    }
-    const onLeave = () => gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
-    el.addEventListener('mousemove', onMove)
-    el.addEventListener('mouseleave', onLeave)
-    return () => {
-      el.removeEventListener('mousemove', onMove)
-      el.removeEventListener('mouseleave', onLeave)
-    }
-  }, [reduced])
-
-  const scrollTo = (id) => {
-    const el = document.getElementById(id)
-    if (!el) return
-    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
-  }
-
+export default function Hero() {
   return (
-    <section className="hero section" id="home" ref={root}>
+    <section id="home" className="hero">
+      <HeroStage />
+
       <div className="hero-inner">
-        <div className="hero-kicker" data-hero="kicker">
+        <p className="eyebrow hero-eyebrow" data-reveal>
           <span className="dot" />
-          <span className="mono">{t.hero.kicker}</span>
-        </div>
-
-        <p className="hero-name">{t.hero.name}</p>
-
-        <h1 aria-label={`${t.hero.name} — ${t.hero.headline1} ${t.hero.headline2} ${t.hero.headline3}`}>
-          <RevealWords text={t.hero.headline1} play={play} delay={0.2} />
-          <RevealWords text={t.hero.headline2} play={play} delay={0.34} className="grad" />
-          <RevealWords text={t.hero.headline3} play={play} delay={0.48} />
-        </h1>
-
-        <p className="hero-intro" data-hero="intro">
-          {t.hero.intro}
+          {hero.eyebrow} — {profile.role}
         </p>
 
-        <div className="hero-actions" data-hero="actions">
-          <button ref={ctaRef} className="btn btn-solid" onClick={() => scrollTo('work')}>
-            <span className="label">{t.hero.cta}</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="btn-icon">
-              <path d="M5 12h14m0 0l-6-6m6 6l-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button className="btn btn-line" onClick={() => scrollTo('contact')}>
-            <span className="label">{t.hero.cta2}</span>
-          </button>
-          <button className="drop-link" onClick={() => scrollTo('story')} aria-label={t.hero.dropHint}>
-            <span className="drop-link-orb" aria-hidden="true" />
-            <span className="mono">{t.hero.dropHint}</span>
-          </button>
+        <h1 className="hero-title" data-reveal style={{ '--i': 1 }}>
+          <span className="line">{hero.headlineTop}</span>
+          <span className="line serif">{hero.headlineBottom}</span>
+        </h1>
+
+        <div className="hero-foot">
+          <p className="hero-intro" data-reveal style={{ '--i': 2 }}>
+            {hero.intro}
+          </p>
+
+          <div className="hero-actions" data-reveal style={{ '--i': 3 }}>
+            <a className="btn btn-solid" href="#work">
+              {hero.primaryCta}
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
+              </svg>
+            </a>
+            <a className="btn btn-ghost" href="#contact">
+              {hero.secondaryCta}
+            </a>
+          </div>
         </div>
 
-        <dl className="hero-meta" data-hero="meta">
-          {t.hero.stats.map((s) => (
-            <div key={s.label} className="hero-meta-item">
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
+        <dl className="hero-facts" data-reveal style={{ '--i': 4 }}>
+          {hero.facts.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="scroll-hint" data-hero="hint" aria-hidden="true">
-        <span className="mono">{t.hero.scroll}</span>
-        <span className="track">
-          <span className="runner" />
-        </span>
-      </div>
+      <a className="hero-scroll" href="#work" aria-label="Scroll to selected work">
+        <span>Scroll</span>
+        <i />
+      </a>
     </section>
+  )
+}
+
+export function Marquee() {
+  const row = [...marquee, ...marquee]
+  return (
+    <div className="marquee" aria-hidden="true">
+      <div className="marquee-track">
+        {row.map((item, index) => (
+          <span key={`${item}-${index}`}>
+            {item}
+            <i>✦</i>
+          </span>
+        ))}
+      </div>
+    </div>
   )
 }
