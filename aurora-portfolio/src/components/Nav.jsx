@@ -1,17 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
-import { nav, profile } from '../data/content.js'
-import useActiveSection from '../hooks/useActiveSection.js'
-
-const ids = nav.map((item) => item.id)
+import { useEffect, useState } from 'react'
+import { hero, nav, profile } from '../data/content.js'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const active = useActiveSection(ids)
-  const panelRef = useRef(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    const onScroll = () => setScrolled(window.scrollY > 16)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -31,55 +26,47 @@ export default function Nav() {
   }, [open])
 
   return (
-    <header className={`nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="nav-inner">
-        <a className="brand" href="#home" onClick={() => setOpen(false)}>
-          <span className="brand-mark">MH</span>
-          <span className="brand-text">
-            <strong>{profile.name}</strong>
-            <em>{profile.role}</em>
-          </span>
+    <header className={`bar ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="bar-inner">
+        <a className="bar-name" href="#home" onClick={() => setOpen(false)}>
+          {profile.name}
         </a>
 
-        <nav className="nav-links" aria-label="Primary">
+        <p className="bar-status">
+          {hero.availability.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+
+        <nav className="bar-links" aria-label="Primary">
           {nav.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className={active === item.id ? 'is-active' : undefined}
-            >
-              {item.label}
-            </a>
+            <a key={item.id} href={`#${item.id}`}>{item.label}</a>
           ))}
         </nav>
 
-        <a className="nav-cta" href="#contact">
-          Let’s talk
-        </a>
+        <a className="bar-cta" href="#contact">Let’s talk</a>
 
         <button
           type="button"
-          className="nav-toggle"
+          className="bar-toggle"
           aria-expanded={open}
-          aria-controls="nav-panel"
+          aria-controls="bar-panel"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setOpen((v) => !v)}
         >
           <span />
           <span />
         </button>
       </div>
 
-      <div className="nav-panel" id="nav-panel" ref={panelRef} hidden={!open}>
+      <div className="bar-panel" id="bar-panel" hidden={!open}>
         {nav.map((item, index) => (
           <a key={item.id} href={`#${item.id}`} onClick={() => setOpen(false)}>
             <span>0{index + 1}</span>
             {item.label}
           </a>
         ))}
-        <a className="nav-panel-mail" href={profile.links.email}>
-          {profile.email}
-        </a>
+        <a className="bar-panel-mail" href={profile.links.email}>{profile.email}</a>
       </div>
     </header>
   )

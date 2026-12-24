@@ -18,18 +18,13 @@ export const profile = {
 }
 
 export const hero = {
-  eyebrow: 'Portfolio — 2026',
-  headlineTop: 'MOHAMED',
-  headlineBottom: 'Hafez',
+  availability: ['Available for', 'work & freelance'],
+  meta: 'Web developer — 2026',
   intro:
     'I design and build fast, cinematic websites and web applications. Clean code, sharp interfaces, and motion that means something.',
   primaryCta: 'Explore my work',
   secondaryCta: 'Contact me',
-  facts: [
-    { label: 'Focus', value: 'Interfaces & 3D web' },
-    { label: 'Stack', value: 'React · Three.js' },
-    { label: 'Status', value: 'Open for projects' }
-  ]
+  signature: 'Mohamed Hafez'
 }
 
 export const marquee = [
@@ -41,8 +36,9 @@ export const marquee = [
 ]
 
 export const work = {
-  label: 'Selected work',
-  title: 'Builds in orbit',
+  label: '( Selected projects )',
+  titleTop: 'SELECTED',
+  titleBottom: 'PROJECTS',
   intro:
     'Each entry is a self-directed concept: a real interface design and front-end build used to explore a problem end to end. None of these are client projects.',
   note: 'Concept — designed and built by me. No client work is claimed.'
@@ -131,8 +127,9 @@ export const projects = [
 ]
 
 export const about = {
-  label: 'About',
-  title: 'I build interfaces that feel inevitable.',
+  label: '( About me )',
+  titleTop: 'Web',
+  titleBottom: 'Developer',
   lede:
     'I am Mohamed, a web developer. I turn an idea into a working product: structure first, then type, then motion.',
   paragraphs: [
@@ -162,90 +159,84 @@ export const about = {
 }
 
 export const services = {
-  label: 'Services',
-  title: 'What I can build for you',
+  label: '( Services )',
+  titleTop: 'WHAT I',
+  titleBottom: 'DO',
   intro: 'Focused engagements, one developer, no hand-off gaps.',
   items: [
     {
       number: '01',
-      title: 'Website Development',
-      body: 'A complete marketing site: structure, design, build and launch. Fast, responsive and easy to update.'
+      title: 'Web Development',
+      body: 'A complete marketing site: structure, design, build and launch. Fast, responsive and easy to update.',
+      sub: ['Modern websites', 'Motion & animation', 'Performance and accessibility']
     },
     {
       number: '02',
       title: 'Landing Pages',
-      body: 'One page built around one action. Strong hierarchy, clear proof, and a form that works.'
+      body: 'One page built around one action. Strong hierarchy, clear proof, and a form that works.',
+      sub: ['Campaign pages', 'Product launches', 'Conversion structure']
     },
     {
       number: '03',
       title: 'Responsive Web Applications',
-      body: 'Interactive interfaces with real state: dashboards, catalogues, booking flows and account screens.'
+      body: 'Interactive interfaces with real state: dashboards, catalogues, booking flows and account screens.',
+      sub: ['Dashboards', 'Catalogues & carts', 'Forms and booking flows']
     },
     {
       number: '04',
       title: 'AI Integration',
-      body: 'Connect a language model to your product: clean prompts, streaming answers and clear loading and error states.'
+      body: 'Connect a language model to your product: clean prompts, streaming answers and clear loading and error states.',
+      sub: ['LLM API integration', 'Streaming interfaces', 'Prompt-driven tools']
     },
     {
       number: '05',
       title: 'Custom Web Experiences',
-      body: 'Scroll-driven storytelling, Three.js scenes and motion that supports the message instead of hiding it.'
+      body: 'Scroll-driven storytelling, Three.js scenes and motion that supports the message instead of hiding it.',
+      sub: ['3D scenes', 'Scroll storytelling', 'Interactive details']
     }
   ]
 }
 
 export const tech = {
-  label: 'Technologies',
-  title: 'The tools in orbit',
-  intro:
-    'Only what I use in real builds or study right now. Levels are stated plainly.',
+  label: '( Technologies )',
+  title: 'Tools in use',
+  intro: 'Only what I use in real builds or study right now. Levels are stated plainly.',
   levels: {
     working: 'In use',
     learning: 'Learning'
   },
   groups: [
-    {
-      name: 'Front-end',
-      items: [
-        { name: 'React', level: 'working', note: 'Component architecture and state for every build on this site.' },
-        { name: 'JavaScript', level: 'working', note: 'ES6+, DOM, async work and the browser APIs behind each interaction.' },
-        { name: 'HTML & CSS', level: 'working', note: 'Semantic markup, Grid, Flexbox, container queries and responsive layout.' },
-        { name: 'Vite', level: 'working', note: 'Dev server, production build and code splitting.' }
-      ]
-    },
-    {
-      name: 'Creative',
-      items: [
-        { name: 'Three.js', level: 'working', note: 'Real-time scenes, instancing and camera rigs in the browser.' },
-        { name: 'React Three Fiber', level: 'working', note: 'React renderer for Three.js, used in the earlier build of this scene.' },
-        { name: 'GSAP', level: 'working', note: 'Scroll timelines and choreographed transitions.' },
-        { name: 'Spacekit.js', level: 'learning', note: 'Space simulation and skybox engine driving the hero environment.' }
-      ]
-    },
-    {
-      name: 'Back-end',
-      items: [
-        { name: 'Node.js', level: 'learning', note: 'Server-side JavaScript, modules and basic HTTP services.' },
-        { name: 'Express', level: 'learning', note: 'Routing and small REST services.' },
-        { name: 'REST APIs', level: 'learning', note: 'Consuming and shaping endpoints between client and server.' },
-        { name: 'MongoDB', level: 'learning', note: 'Documents, collections and queries for small applications.' }
-      ]
-    },
-    {
-      name: 'Craft',
-      items: [
-        { name: 'Git & GitHub', level: 'working', note: 'Branching, review flow and GitHub Pages deployment.' },
-        { name: 'Figma', level: 'learning', note: 'Layout, type scales and design tokens before code.' },
-        { name: 'TypeScript', level: 'learning', note: 'Types for props, data shapes and safer refactors.' },
-        { name: 'SQL', level: 'learning', note: 'Relational basics: tables, joins and queries.' }
-      ]
-    }
+    { name: 'Front-end', items: [
+      { name: 'React', level: 'working' },
+      { name: 'JavaScript', level: 'working' },
+      { name: 'HTML & CSS', level: 'working' },
+      { name: 'Vite', level: 'working' }
+    ] },
+    { name: 'Creative', items: [
+      { name: 'Three.js', level: 'working' },
+      { name: 'React Three Fiber', level: 'working' },
+      { name: 'GSAP', level: 'working' },
+      { name: 'Spacekit.js', level: 'learning' }
+    ] },
+    { name: 'Back-end', items: [
+      { name: 'Node.js', level: 'learning' },
+      { name: 'Express', level: 'learning' },
+      { name: 'REST APIs', level: 'learning' },
+      { name: 'MongoDB', level: 'learning' }
+    ] },
+    { name: 'Craft', items: [
+      { name: 'Git & GitHub', level: 'working' },
+      { name: 'Figma', level: 'learning' },
+      { name: 'TypeScript', level: 'learning' },
+      { name: 'SQL', level: 'learning' }
+    ] }
   ]
 }
 
 export const contact = {
-  label: 'Contact',
-  title: 'Let’s put your project in orbit.',
+  label: '( Contact )',
+  titleTop: 'LET’S',
+  titleBottom: 'TALK',
   text:
     'Tell me what you are building and what it must do. I answer with a short plan, a timeline and a price.',
   channels: [
@@ -259,6 +250,5 @@ export const nav = [
   { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
-  { id: 'tech', label: 'Tech' },
   { id: 'contact', label: 'Contact' }
 ]

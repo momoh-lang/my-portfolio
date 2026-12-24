@@ -4,59 +4,44 @@ import ConceptFrame from './ConceptFrame.jsx'
 export default function Work() {
   return (
     <section id="work" className="section work">
-      <header className="section-head">
-        <p className="eyebrow" data-reveal>
-          <span className="dot" />
-          {work.label}
-        </p>
-        <h2 className="section-title" data-reveal style={{ '--i': 1 }}>
-          {work.title}
+      <header className="work-head">
+        <p className="label" data-reveal>{work.label}</p>
+        <h2 className="giant" data-reveal style={{ '--i': 1 }}>
+          <span>{work.titleTop}</span>
+          <span className="violet">{work.titleBottom}</span>
+          <i aria-hidden="true">/</i>
         </h2>
-        <p className="section-lede" data-reveal style={{ '--i': 2 }}>
-          {work.intro}
-        </p>
+        <p className="lede" data-reveal style={{ '--i': 2 }}>{work.intro}</p>
       </header>
 
-      <div className="work-list">
+      <div className="cases">
         {projects.map((project, index) => (
-          <article
-            className="work-item"
-            key={project.id}
-            data-reveal
-            style={{ '--i': index % 2 }}
-          >
-            <div className="work-top">
-              <span className="work-number">{project.number}</span>
-              <div className="work-heading">
-                <h3>{project.title}</h3>
-                <p>
-                  {project.category} <span aria-hidden="true">/</span> {project.year}
-                </p>
-              </div>
-              <span className="badge">{project.status}</span>
+          <article className="case" key={project.id} data-reveal>
+            <div className="case-media">
+              <ConceptFrame kind={project.kind} title={project.title} />
+              <span className="case-status">{project.status}</span>
             </div>
 
-            <div className="work-grid">
-              <div className="work-frame">
-                <ConceptFrame kind={project.kind} title={project.title} />
+            <div className="case-body">
+              <span className="case-num">( {project.number} )</span>
+              <h3>{project.title}</h3>
+              <p className="case-cat">
+                {project.category} <span aria-hidden="true">/</span> {project.year}
+              </p>
+              <p className="case-summary">{project.summary}</p>
+
+              <div className="case-block">
+                <h4>Objective</h4>
+                <p>{project.objective}</p>
               </div>
 
-              <div className="work-info">
-                <p className="work-summary">{project.summary}</p>
-                <div className="work-block">
-                  <h4>Objective</h4>
-                  <p>{project.objective}</p>
-                </div>
-                <div className="work-block">
-                  <h4>Built with</h4>
-                  <ul className="chips">
-                    {project.tech.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="work-note">{work.note}</p>
-              </div>
+              <ul className="chips">
+                {project.tech.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              {index === 0 && <p className="case-note">{work.note}</p>}
             </div>
           </article>
         ))}
