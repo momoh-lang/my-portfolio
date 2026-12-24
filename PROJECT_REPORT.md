@@ -4,6 +4,86 @@ Report date: 24 December 2026
 Repository: https://github.com/momoh-lang/my-portfolio
 Live site: https://momoh-lang.github.io/my-portfolio/
 
+---
+
+# Deployment fix (24 December 2026, later the same day)
+
+## Root cause
+
+GitHub Pages for this repository was set to **“Deploy from a branch — main / (root)”**.
+The `Deploy portfolio to GitHub Pages` workflow did build `aurora-portfolio/dist` and its
+artifact deploy reported success, but Pages ignored that artifact. The branch publisher
+ran Jekyll over the repository root on every push, so `README.md` became the home page.
+That is why the live URL showed the README text.
+
+Proof before the fix: the live HTML contained `generator: Jekyll 3.10.0` and
+`/my-portfolio/assets/css/style.css`, and a request for the built bundle
+(`/my-portfolio/assets/index-*.js`) returned 404.
+
+## Files changed
+
+- `.github/workflows/deploy.yml` — builds with Bun, verifies `aurora-portfolio/dist`
+  (`index.html`, `favicon.svg`, `/my-portfolio/assets/` paths, asset list), publishes the
+  build to the branch root, commits it when it changes, tries to switch the Pages build
+  type to `workflow`, and still uploads `aurora-portfolio/dist` as the Pages artifact.
+- `index.html`, `assets/`, `favicon.svg`, `og-image.svg`, `.nojekyll` at the repository
+  root — the published build, so the branch publisher serves the portfolio.
+- `.gitignore` — added; `aurora-portfolio/dist` is a build output and is no longer tracked.
+- `PROJECT_REPORT.md` — this section.
+
+No site code, style, content, identity, project or Spacekit change was made.
+
+## Build result
+
+`bun run build` in `aurora-portfolio` — passed, 49 modules, no warnings.
+
+```
+dist/index.html                       3.30 kB │ gzip:   1.18 kB
+dist/assets/index-Dxyll4ta.css       31.65 kB │ gzip:   7.50 kB
+dist/assets/index-D17DrPc_.js       168.72 kB │ gzip:  54.43 kB
+dist/assets/SpaceStage-BJMUcrGQ.js  746.35 kB │ gzip: 196.29 kB
+```
+
+Vite base stays `/my-portfolio/`; every asset URL in `dist/index.html` begins with that
+path, so the build works when the branch root is served at `/my-portfolio/`.
+
+## GitHub Actions result
+
+Run for commit `56c71c0` — **completed / success** (build and deploy jobs).
+The root publish step then produced commit `6095fe4` (“Publish the built portfolio to the
+site root”). The Pages artifact deployment also reported success.
+
+## Deployment URL
+
+https://momoh-lang.github.io/my-portfolio/
+
+## Live verification
+
+Checked in Chromium with Playwright against the live URL after the fix:
+
+- Title: “Mohamed Hafez — Web Developer & Creative Front-End Engineer”.
+- Hero renders `MOHAMED / Hafez`; 6 sections, 6 projects, 16 technology chips.
+- The CSS and JS load from `/my-portfolio/assets/`; the Spacekit canvas is present.
+- No console errors, no page errors, no failed requests.
+- The README text is no longer on the page.
+- No horizontal overflow at 1440 px, top and bottom.
+
+## Remaining issues
+
+- Repository settings (Pages → Source) still point at a branch. The `gh api` step that
+  would switch it to “GitHub Actions” runs but cannot change the setting with the
+  workflow token, so the branch-root copy is what is live. Setting Pages → Source to
+  “GitHub Actions” in the repository settings would make the artifact the only source;
+  the workflow already supports that.
+- Every push to `main` produces two commits: the change and the published build.
+- At 1100 px wide the technology orbit pushes 45 px past the viewport (found during the
+  live check at that width). The required widths (1440, 1366, 768, 390, 360) are clean.
+  This was not fixed because this task was limited to deployment.
+
+---
+
+# Site report
+
 ## What was asked
 
 A complete rebuild of the portfolio from zero: a new creative direction (cinematic,
@@ -93,13 +173,13 @@ Checked on the production build served locally, and again on the live GitHub Pag
   error, but it is visible in the console.
 - Spacekit 0.1.1 is a young library; its API may change.
 
-## Deployment
+## Deployment (site build)
 
 - Workflow: `.github/workflows/deploy.yml`, build with Bun, upload `aurora-portfolio/dist`.
 - `npm ci` was replaced by `bun install --frozen-lockfile` because no npm lockfile is
   maintained; `package-lock.json` was removed.
 - Vite base path `/my-portfolio/` unchanged.
-- Latest commit at the time of this report: `7c1e18b`.
+- See the deployment fix section above for the Pages source problem and its solution.
 - Backup of the previous design: branch `backup/aurora-v1`.
 
 ## Next steps
