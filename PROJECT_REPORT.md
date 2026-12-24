@@ -80,6 +80,14 @@ Four real entries replace six concepts:
 - All five project and repository links return HTTP 200.
 - Mobile presentation of all three live sites was captured and reviewed.
 
+## Publish fix
+
+The first deployment of this round served the new HTML but the screenshots returned 404.
+The workflow published only `index.html`, `assets`, `favicon.svg` and `og-image.svg` to the
+branch root, so `hero-room.jpg` and `projects/` never reached the live site. The publish
+step now copies the whole `dist` folder, and the build check fails if `hero-room.jpg` or
+`projects/nova-tall.jpg` is missing. The live site now returns 200 for both.
+
 ## Not verified
 
 - Firefox and Safari were not tested.
