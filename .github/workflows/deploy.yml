@@ -30,6 +30,19 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - name: Verify the build output
+        working-directory: .
+        run: |
+          test -f aurora-portfolio/dist/index.html
+          grep -q '/my-portfolio/assets/' aurora-portfolio/dist/index.html
+          ls -1 aurora-portfolio/dist/assets
+      - name: Point Pages at the Actions artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow \
+            || gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow \
+            || echo "Pages source must be set to GitHub Actions in repository settings"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: aurora-portfolio/dist
