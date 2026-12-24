@@ -36,19 +36,19 @@ jobs:
         run: |
           test -f aurora-portfolio/dist/index.html
           test -f aurora-portfolio/dist/favicon.svg
+          test -f aurora-portfolio/dist/hero-room.jpg
+          test -f aurora-portfolio/dist/projects/nova-tall.jpg
           grep -q '/my-portfolio/assets/' aurora-portfolio/dist/index.html
           ls -1 aurora-portfolio/dist/assets
+          ls -1 aurora-portfolio/dist/projects
 
       # The Pages site for this repository is served from the main branch root,
       # so the built site is published there as well. dist stays the artifact.
       - name: Publish the build to the branch root
         working-directory: .
         run: |
-          rm -rf assets
-          cp aurora-portfolio/dist/index.html ./index.html
-          cp -r aurora-portfolio/dist/assets ./assets
-          cp aurora-portfolio/dist/favicon.svg ./favicon.svg
-          cp aurora-portfolio/dist/og-image.svg ./og-image.svg
+          rm -rf assets projects
+          cp -r aurora-portfolio/dist/. .
           touch .nojekyll
 
       - name: Commit the published site
@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets favicon.svg og-image.svg .nojekyll
+          git add index.html assets favicon.svg og-image.svg projects hero-room.jpg .nojekyll
           if git diff --cached --quiet; then
             echo "Published site already up to date"
           else
