@@ -1,0 +1,5 @@
+node_modules/
+aurora-portfolio/dist/
+.vite/
+*.log
+.qa/

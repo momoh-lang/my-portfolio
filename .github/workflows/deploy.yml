@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -30,19 +30,48 @@ jobs:
           bun-version: latest
       - run: bun install --frozen-lockfile
       - run: bun run build
+
       - name: Verify the build output
         working-directory: .
         run: |
           test -f aurora-portfolio/dist/index.html
+          test -f aurora-portfolio/dist/favicon.svg
           grep -q '/my-portfolio/assets/' aurora-portfolio/dist/index.html
           ls -1 aurora-portfolio/dist/assets
-      - name: Point Pages at the Actions artifact
+
+      # The Pages site for this repository is served from the main branch root,
+      # so the built site is published there as well. dist stays the artifact.
+      - name: Publish the build to the branch root
+        working-directory: .
+        run: |
+          rm -rf assets
+          cp aurora-portfolio/dist/index.html ./index.html
+          cp -r aurora-portfolio/dist/assets ./assets
+          cp aurora-portfolio/dist/favicon.svg ./favicon.svg
+          cp aurora-portfolio/dist/og-image.svg ./og-image.svg
+          touch .nojekyll
+
+      - name: Commit the published site
+        working-directory: .
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets favicon.svg og-image.svg .nojekyll
+          if git diff --cached --quiet; then
+            echo "Published site already up to date"
+          else
+            git commit -m "Publish the built portfolio to the site root"
+            git push
+          fi
+
+      - name: Point Pages at the Actions artifact when the setting allows it
+        working-directory: .
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh api -X PUT "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow \
-            || gh api -X POST "repos/${GITHUB_REPOSITORY}/pages" -f build_type=workflow \
-            || echo "Pages source must be set to GitHub Actions in repository settings"
+            || echo "Pages source stays on the branch; the root copy above is live"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: aurora-portfolio/dist
