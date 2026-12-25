@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { hero, nav, profile } from '../data/content.js'
 
 const links = [
@@ -39,14 +39,8 @@ function Icon({ name }) {
   )
 }
 
-export default function Hero() {
-  const [loaded, setLoaded] = useState(false)
+export default function Hero({ reveal = false }) {
   const heroRef = useRef(null)
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setLoaded(true))
-    return () => cancelAnimationFrame(id)
-  }, [])
 
   // Slow depth on scroll: the name falls, the photo drifts. Matches the
   // reference where the camera settles after the curtain opens.
@@ -74,12 +68,12 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="home" className="hero" ref={heroRef}>
+    <section id="home" className={`hero ${reveal ? 'is-live' : ''}`} ref={heroRef}>
       <div className="hero-sky" aria-hidden="true">
         <i /><i /><i /><i /><i /><i />
       </div>
 
-      <div className={`hero-panel ${loaded ? 'is-in' : ''}`}>
+      <div className={`hero-panel ${reveal ? 'is-in' : ''}`}>
         <img
           className="hero-photo"
           src={`${import.meta.env.BASE_URL}hero-room.jpg`}

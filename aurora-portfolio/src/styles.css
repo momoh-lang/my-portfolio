@@ -485,6 +485,9 @@ ul {
 
 .hero-nav {
   opacity: 0;
+}
+
+.hero.is-live .hero-nav {
   animation: nav-in 1s var(--ease) 1.95s both;
 }
 
@@ -2287,4 +2290,18 @@ ul {
 
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }
+  .hero-panel,
+  .hero-photo,
+  .hero-signature,
+  .hero-intro,
+  .hero-actions,
+  .hero-socials,
+  .hero-badge,
+  .hero-kicker,
+  .hero-name .name-mask > span,
+  .hero-nav {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-nav { opacity: 1; }
 }

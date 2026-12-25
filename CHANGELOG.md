@@ -1,5 +1,11 @@
 # Changelog
 
+## 25 December 2026 — Opening and hero handoff
+
+- The hero no longer settles behind the opening. Its reveal now starts when the M
+  overlay begins to fade, so the room, signature and name build in sequence.
+- Reduced motion shows the settled hero at once and skips the opening.
+
 ## 25 December 2026 — Design correction
 
 - The light gallery, theme switch and 3D identity core were rejected in review.

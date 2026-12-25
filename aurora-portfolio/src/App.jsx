@@ -10,10 +10,11 @@ import Cursor from './components/Cursor.jsx'
 import Loader from './components/Loader.jsx'
 import Ambient from './components/Ambient.jsx'
 import useScrollReveal from './hooks/useScrollReveal.js'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function App() {
   useScrollReveal()
+  const [introLeaving, setIntroLeaving] = useState(false)
 
   // Deep links: sections mount after the browser's first scroll attempt.
   useEffect(() => {
@@ -25,13 +26,13 @@ export default function App() {
 
   return (
     <>
-      <Loader />
+      <Loader onDone={() => setIntroLeaving(true)} />
       <Ambient />
       <Cursor />
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Nav />
       <main>
-        <Hero />
+        <Hero reveal={introLeaving} />
         <Work />
         <SpaceBand />
         <About />
