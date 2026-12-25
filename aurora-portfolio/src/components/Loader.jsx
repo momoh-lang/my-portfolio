@@ -2,9 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import IntroScene from './IntroScene.jsx'
 
 /**
- * First visit only: a real voxel M assembles on a dark wall, then the cubes
- * break toward the camera and the overlay fades into the hero. A later visit in
- * the same session skips the stage. Reduced motion skips it too.
+ * A real voxel M assembles on a dark wall, then the cubes break toward the
+ * camera and the overlay fades into the hero. Reduced motion skips it.
  */
 export default function Loader({ onDone }) {
   const [gone, setGone] = useState(false)

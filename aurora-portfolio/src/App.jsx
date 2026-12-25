@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Work from './components/Work.jsx'
@@ -14,7 +13,6 @@ import useScrollReveal from './hooks/useScrollReveal.js'
 import { useEffect } from 'react'
 
 export default function App() {
-  const [introDone, setIntroDone] = useState(false)
   useScrollReveal()
 
   // Deep links: sections mount after the browser's first scroll attempt.
@@ -27,13 +25,13 @@ export default function App() {
 
   return (
     <>
-      <Loader onDone={() => setIntroDone(true)} />
+      <Loader />
       <Ambient />
       <Cursor />
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Nav />
       <main>
-        <Hero introDone={introDone} />
+        <Hero />
         <Work />
         <SpaceBand />
         <About />
