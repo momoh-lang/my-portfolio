@@ -49,9 +49,9 @@ earlier documentation stayed as they were.
   turns the project accent on hover, with an accent shadow. The site content is
   therefore the strongest shape, not the frame.
 - Desktop previews returned to 4/3 so more of each real page is visible.
-- The phone overlay, giant number, accent chips, live links and status labels are
-  unchanged. Below 960 px the status label moves under the frame, clear of the
-  site's own navigation inside the screenshot.
+- The phone overlay, giant number, accent chips and live links are unchanged. The
+  status label now sits above the frame on every screen size, as a caption line,
+  so it no longer covers the site's own navigation inside the screenshot.
 
 ## Checks run
 
