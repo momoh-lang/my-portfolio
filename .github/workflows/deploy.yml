@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html assets favicon.svg og-image.svg projects hero-room.jpg .nojekyll
+          git add index.html assets favicon.svg og-image.svg projects hero-room.jpg labs .nojekyll
           if git diff --cached --quiet; then
             echo "Published site already up to date"
           else
