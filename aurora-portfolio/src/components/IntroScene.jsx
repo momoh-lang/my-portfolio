@@ -130,7 +130,8 @@ export default function IntroScene() {
     scene.add(rim)
 
     const group = new THREE.Group()
-    group.position.y = 0
+    // Centre the combined M + F letters on the camera axis.
+    group.position.set(-1.45, 0, 0)
     scene.add(group)
 
     const cells = []
@@ -146,6 +147,15 @@ export default function IntroScene() {
       ;[-1.05 + 1.05 * t, 1.05 - 1.05 * t].forEach((x) => {
         depths.forEach((z) => cells.push(new THREE.Vector3(x, y, z)))
       })
+    }
+
+    // Letter H, to the right of the M.
+    for (let y = -1.6; y <= 1.601; y += CELL) {
+      depths.forEach((z) => cells.push(new THREE.Vector3(2.4, y, z)))
+      depths.forEach((z) => cells.push(new THREE.Vector3(3.4, y, z)))
+    }
+    for (let x = 2.4; x <= 3.4 + 0.001; x += CELL) {
+      depths.forEach((z) => cells.push(new THREE.Vector3(x, 0.0, z)))
     }
 
     const extras = 14

@@ -532,3 +532,25 @@ Checked on the production build served locally, and again on the live GitHub Pag
 3. Test in Firefox and Safari, and on a real low-end phone.
 4. Consider a second language (Arabic) if the audience needs it; the old bilingual
    implementation is on `backup/aurora-v1`.
+
+---
+
+# Visual correction — real projects and opening (25 December 2026)
+
+## What changed
+- Removed the four fictional brand studies (VANTA ESTATES, ORIGIN ROAST, IVORY CLINIC, FORM STUDIO) from the portfolio work list. The portfolio now shows four real projects only: NOVA, Sayyed Kebda, GYM-BRO and DEV MASTER.
+- DEV MASTER is presented honestly as in development with no public build, no screenshot and no link (typographic cover).
+- Refreshed the real screenshots for NOVA, Sayyed Kebda and GYM-BRO from the live sites (desktop tall + mobile).
+- Opening: the voxel scene now builds the initials MH (M and H) on the dark brick wall instead of M alone, matching the reference type of two-letter monogram. Camera, dolly, burst and fade timings kept.
+- Spacekit stays a small, lazy, viewport-gated band after the projects; no repeated planet.
+- No console errors and no horizontal overflow at 1440, 1366, 768, 390 and 360 px (verified locally).
+
+## Verification
+- `bun run build` passes (51 modules).
+- All project links return HTTP 200 (NOVA, Sayyed Kebda, GYM-BRO and their repositories).
+- Opening frames captured and compared against the reference video: dark brick wall, two-letter monogram assembly, camera dolly, cube burst, fade to hero.
+- Desktop and mobile screenshots reviewed.
+
+## Not changed
+- Hero keeps the restored dark room direction (no portrait supplied).
+- Labs remain deployed under /labs/ but are no longer listed as portfolio work.
