@@ -43,6 +43,8 @@ is in `REFERENCE_ANALYSIS.md`.
 - `html[data-theme]` is set before first paint from `localStorage`.
 - Toggle uses the View Transitions API; without it, the CSS tokens transition.
 - Tokens cover background, ink, muted, lines, accents, hero, contours and buttons.
+- The hero object listens for the theme attribute and changes its key, ambient and
+  rim lights, so the 3D material reads differently in each mode.
 - Tested light and dark on the hero, About, Services, Work and contact.
 
 ### Projects
@@ -62,8 +64,8 @@ is in `REFERENCE_ANALYSIS.md`.
 
 ## Tested
 
-- `bun run build` passes: 54 modules, CSS 53.15 kB (11.83 kB gzip), app 657.59 kB
-  (180.39 kB gzip), Spacekit chunk 746.35 kB (196.29 kB gzip).
+- `bun run build` passes: 54 modules, CSS 53.15 kB (11.83 kB gzip), app 658.25 kB
+  (180.63 kB gzip), Spacekit chunk 746.35 kB (196.29 kB gzip).
 - Production preview in Chromium: zero page errors, zero console errors.
 - No horizontal overflow at 1440, 1366, 768, 390 and 360 px, top and bottom.
 - Opening frames captured from the real canvas at 1.5 s and during the fade: bricks,
@@ -114,9 +116,23 @@ None.
 
 ## Deployment
 
-Code and documentation were pushed to `main`; the GitHub Actions workflow builds and
-publishes `aurora-portfolio/dist` to the branch root. The live URL is checked after the
-workflow completes; see the delivery note for the run result.
+- Code and documentation: commit **`2972728`** on `main`.
+- Workflow “Deploy portfolio to GitHub Pages”: **completed / success** for `2972728`
+  (run 51822097492, 25 December 2026, 17:29 UTC).
+- The live HTML began serving the new bundle within about 30 s:
+  `assets/index-bM0WfHWB.css` and the new JS entry.
+- Live QA at https://momoh-lang.github.io/my-portfolio/ (Chromium, desktop and
+  mobile): zero page errors, zero console errors, no missing anchors, no horizontal
+  overflow at 1440, 1366, 768, 390 and 360 px.
+- Live checks: theme switch persists `dark`; Spacekit canvas appears only after the
+  band is reached; menu opens with five links; reduced motion has no intro and shows
+  the final hero; the live hero and project panels match the local build.
+- Known deployment noise: the branch-based “pages build and deployment” run for the
+  bot publish commit `f41df4a` reports **failure**, and the `pages` run for `2972728`
+  was cancelled after the deploy workflow published. The branch-root files are still
+  served and the live QA passed. This is the same Pages “deploy from a branch” setup
+  recorded in the earlier deployment sections; switching Pages → Source to “GitHub
+  Actions” would remove the duplicate publisher.
 
 ---
 

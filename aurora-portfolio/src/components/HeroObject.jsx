@@ -36,7 +36,8 @@ export default function HeroObject() {
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50)
     camera.position.set(0, 0, 6.4)
 
-    scene.add(new THREE.AmbientLight(0xd9ccff, 1.5))
+    const ambient = new THREE.AmbientLight(0xd9ccff, 1.5)
+    scene.add(ambient)
 
     const key = new THREE.DirectionalLight(0xfff4e2, 3.2)
     key.position.set(-3.5, 4, 5)
@@ -106,6 +107,17 @@ export default function HeroObject() {
     const quaternion = new THREE.Quaternion()
     const scaleVec = new THREE.Vector3()
     const position = new THREE.Vector3()
+
+    const applyTheme = () => {
+      const dark = document.documentElement.dataset.theme === 'dark'
+      key.color.set(dark ? 0xdcd2ff : 0xfff4e2)
+      key.intensity = dark ? 2.6 : 3.2
+      ambient.intensity = dark ? 1.15 : 1.5
+      rim.color.set(dark ? 0x7c5cff : 0xd6c4ff)
+    }
+    applyTheme()
+    const themeObserver = new MutationObserver(applyTheme)
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 
     let pointerX = 0
     let pointerY = 0
@@ -190,6 +202,7 @@ export default function HeroObject() {
       cancelAnimationFrame(raf)
       resizeObserver.disconnect()
       observer?.disconnect()
+      themeObserver.disconnect()
       document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pointermove', onPointer)
       scene.traverse((node) => {
