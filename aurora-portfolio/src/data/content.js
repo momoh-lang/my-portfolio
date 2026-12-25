@@ -115,15 +115,18 @@ export const projects = [
     titleLines: ['DEV', 'MASTER'],
     category: 'Programming education platform',
     year: '2026',
-    status: 'In development · no public build',
+    status: 'Fictional concept · in-house demo',
     accent: '#67b8ff',
     accentInk: '#04121f',
     summary:
-      'A programming education platform I am building. There is no public link or screenshot yet, so this entry claims neither a finished product nor a demo.',
-    live: null,
+      'A fictional programming education platform: 12 project-based courses, level filters, a pricing section and a contact form that validates in the browser and sends nothing. A design study, not a real platform.',
+    live: '/my-portfolio/labs/devmaster/',
     repo: null,
-    liveLabel: null,
-    tech: ['Stack not public yet']
+    liveLabel: 'Open the concept site',
+    tall: 'projects/devmaster-tall.jpg',
+    mobile: 'projects/devmaster-mobile.jpg',
+    alt: 'The DEV MASTER concept site: dark page with a blue accent, a code window and a course list.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Form validation']
   },
   {
     id: 'vanta-estates',
