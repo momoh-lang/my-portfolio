@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="description" content="DEV MASTER — a fictional programming education platform. Concept project.">
+<title>DEV MASTER — Learn to build for the web</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#courses">Skip to courses</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="DEV MASTER home">
+    <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10l-3 4 3 4M19 10l3 4-3 4M15 9l-2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>DEV <i>MASTER</i></span>
+  </a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#courses">Courses</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="bar-cta" href="#contact">Start free</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span></span> Programming education · concept</p>
+      <h1>Learn to build<br><em>real</em> software,<br>not tutorials.</h1>
+      <p class="lede">A fictional platform for people who want to ship. Short, project-based courses in HTML, CSS, JavaScript and the tools working developers actually use. No certificates, no fluff — just the skills to build and launch.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#courses">Browse courses <span aria-hidden="true">→</span></a>
+        <a class="link" href="#how">How it works</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="code-window">
+        <div class="code-bar"><span></span><span></span><span></span><b>hello.js</b></div>
+        <pre class="code"><code><span class="kw">const</span> greet = (name) => {
+  <span class="kw">return</span> <span class="str">`Hello, ${name}`</span>;
+};
+
+console.log(greet(<span class="str">'world'</span>));
+<span class="cm">// → Hello, world</span></code></pre>
+      </div>
+      <figcaption>
+        <span>01 / First lesson</span>
+        <span>Free preview</span>
+      </figcaption>
+    </figure>
+    <p class="vertical" aria-hidden="true">DEV MASTER · CONCEPT · NOT A REAL PLATFORM</p>
+  </section>
+
+  <section class="strip" aria-label="Platform facts">
+    <div><span>Courses</span><b>12</b></div>
+    <div><span>Projects built</span><b>40+</b></div>
+    <div><span>Avg. lesson</span><b>18 min</b></div>
+    <div><span>Status</span><b>Fictional demo</b></div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="head">
+      <div>
+        <p class="kicker"><span></span> Curriculum</p>
+        <h2>Courses that<br>ship.</h2>
+      </div>
+      <p class="head-note">Filter by level. Every course is project-based: you build a real thing, then deploy it. Prices are illustrative for this concept.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter courses">
+      <div class="chips" id="chips">
+        <button class="chip is-active" type="button" data-level="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-level="Beginner" aria-pressed="false">Beginner</button>
+        <button class="chip" type="button" data-level="Intermediate" aria-pressed="false">Intermediate</button>
+        <button class="chip" type="button" data-level="Advanced" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>No course matches that level.</h3>
+      <p>Try a different filter.</p>
+      <button class="btn btn-sm" type="button" id="reset">Clear filter</button>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="head">
+      <div>
+        <p class="kicker"><span></span> How it works</p>
+        <h2>Three steps,<br>then ship.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>01</b><h3>Watch &amp; build</h3><p>Short lessons, no filler. You follow along in your own editor, not a sandbox.</p></li>
+      <li><b>02</b><h3>Get feedback</h3><p>Submit your project. A reviewer leaves concrete notes, not a rubric score.</p></li>
+      <li><b>03</b><h3>Deploy it</h3><p>Every course ends with a live URL you can show. Portfolio pieces, not certificates.</p></li>
+    </ol>
+  </section>
+
+  <section class="section pricing" id="pricing">
+    <div class="head">
+      <div>
+        <p class="kicker"><span></span> Pricing</p>
+        <h2>Simple,<br>honest prices.</h2>
+      </div>
+      <p class="head-note">One-time payment per course. No subscription, no upsell. Prices are illustrative for this concept.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Single course</h3>
+        <p class="price"><b>EGP 499</b><span>per course</span></p>
+        <ul>
+          <li>One project-based course</li>
+          <li>Code review included</li>
+          <li>Lifetime access</li>
+        </ul>
+        <a class="btn btn-block" href="#contact">Enrol</a>
+      </article>
+      <article class="plan plan--featured">
+        <span class="plan-tag">Most popular</span>
+        <h3>All access</h3>
+        <p class="price"><b>EGP 1,999</b><span>one-time</span></p>
+        <ul>
+          <li>All 12 courses</li>
+          <li>Priority code review</li>
+          <li>Community access</li>
+        </ul>
+        <a class="btn btn-block" href="#contact">Enrol</a>
+      </article>
+      <article class="plan">
+        <h3>Team</h3>
+        <p class="price"><b>EGP 4,999</b><span>up to 5 seats</span></p>
+        <ul>
+          <li>All 12 courses</li>
+          <li>Team dashboard</li>
+          <li>Instructor support</li>
+        </ul>
+        <a class="btn btn-block" href="#contact">Contact sales</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="contact-copy">
+      <p class="kicker"><span></span> Contact</p>
+      <h2>Questions<br>before you start?</h2>
+      <p>This form is a front-end demonstration: it validates your input, shows a confirmation, and sends nothing. No data leaves your browser.</p>
+      <dl class="contact">
+        <div><dt>Email</dt><dd>hello@devmaster.example</dd></div>
+        <div><dt>Hours</dt><dd>Sun–Thu · 10:00–18:00</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <span class="error" data-for="name"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="error" data-for="email"></span>
+      </div>
+      <div class="field">
+        <label for="message">What do you want to build?</label>
+        <textarea id="message" name="message" rows="3" placeholder="A landing page, a dashboard, a 3D scene…"></textarea>
+      </div>
+      <button class="btn" type="submit">Send message</button>
+      <p class="form-note">Demo only · no message is transmitted.</p>
+      <div class="form-done" id="formDone" role="status" hidden></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="logo" href="#top"><svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10l-3 4 3 4M19 10l3 4-3 4M15 9l-2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>DEV <i>MASTER</i></span></a>
+    <nav aria-label="Footer"><a href="#courses">Courses</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></nav>
+  </div>
+  <p>Fictional programming-education concept built as a portfolio demonstration. No real courses, students or transactions.</p>
+  <div class="foot-meta"><span>© 2026 DEV MASTER — concept</span><span>Design &amp; build: Mohamed Hafez</span></div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
