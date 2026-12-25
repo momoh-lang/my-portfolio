@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import IntroScene from './IntroScene.jsx'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+
+// Three.js only lives in the intro, so split it into its own chunk to keep
+// the main bundle (and the first paint) small.
+const IntroScene = lazy(() => import('./IntroScene.jsx'))
 
 /**
  * A real voxel M assembles on a dark wall, then the cubes break toward the
@@ -46,7 +49,9 @@ export default function Loader({ onDone }) {
 
   return (
     <div className={`intro ${leaving ? 'is-leaving' : ''}`} aria-hidden="true">
-      <IntroScene />
+      <Suspense fallback={null}>
+        <IntroScene />
+      </Suspense>
       <div className="intro-ui">
         <span className="intro-mark">MH</span>
         <span className="intro-year">Portfolio — 2026</span>
