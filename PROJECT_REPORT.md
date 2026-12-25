@@ -1,5 +1,25 @@
 # Project report — Mohamed Hafez Portfolio
 
+# Portfolio overhaul (25 December 2026)
+
+Scope: rebrand the restaurant demo to "Abu Lahab", re-skin NOVA and GYM-BRO,
+build four fictional brand studies (VANTA ESTATES, ORIGIN ROAST, IVORY CLINIC,
+FORM STUDIO) under `/labs/`, integrate them into the portfolio work list, and ship
+and verify everything live. DEV MASTER has no public repo or build; recorded as a
+blocker, not invented.
+
+Full detail: `PORTFOLIO_OVERHAUL_REPORT.md`.
+
+- Portfolio: 8 projects (05–08 are the new labs), all with desktop + mobile shots.
+- Labs live at `/my-portfolio/labs/{vanta,origin,ivory,form}/`, all HTTP 200.
+- NOVA, GYM-BRO and Abu Lahab re-verified live: zero console errors, zero
+  horizontal overflow at 1440/1024/768/390/320 px.
+- Workflow updated to publish `labs` with the built portfolio.
+- Commits: my-portfolio `81990db` (after bot publish), kebda `4019494`,
+  nova `9d237ce`, gym `dc7c61d`.
+
+---
+
 # Design correction (25 December 2026)
 
 The reference-led light gallery direction was rejected after the client reviewed it.
