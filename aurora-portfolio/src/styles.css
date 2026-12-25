@@ -972,6 +972,8 @@ ul {
 
 .case-media {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   isolation: isolate;
 }
@@ -1147,9 +1149,10 @@ ul {
 }
 
 .case-status {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+  position: static;
+  order: -1;
+  width: fit-content;
+  margin-bottom: 12px;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -2039,15 +2042,6 @@ ul {
 
   .case-copy {
     padding-bottom: 0;
-  }
-
-  /* The status sits under the frame on narrow screens, clear of the site's
-     own navigation inside the screenshot. */
-  .case-status {
-    position: static;
-    margin-top: 12px;
-    background: rgba(6, 5, 14, 0.6);
-    width: fit-content;
   }
 
   .case-title {
