@@ -8,6 +8,7 @@ import Contact from './components/Contact.jsx'
 import SpaceBand from './components/SpaceBand.jsx'
 import Cursor from './components/Cursor.jsx'
 import Loader from './components/Loader.jsx'
+import Ambient from './components/Ambient.jsx'
 import useScrollReveal from './hooks/useScrollReveal.js'
 import { useEffect } from 'react'
 
@@ -25,6 +26,7 @@ export default function App() {
   return (
     <>
       <Loader />
+      <Ambient />
       <Cursor />
       <a className="skip-link" href="#work">Skip to selected work</a>
       <Nav />

@@ -79,10 +79,12 @@ export default function Work() {
                       height="2000"
                       loading="lazy"
                       decoding="async"
+                      ref={(node) => { if (node?.complete) node.classList.add('is-loaded') }}
+                      onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
                     />
                     {project.mobile && (
                       <img
-                        className="shot-img shot-img--mobile"
+                        className="shot-img shot-img--mobile is-loaded"
                         src={base + project.mobile}
                         alt=""
                         width="780"
@@ -91,6 +93,7 @@ export default function Work() {
                         decoding="async"
                       />
                     )}
+                    <span className="shot-sheen" aria-hidden="true" />
                     <span className="shot-vignette" aria-hidden="true" />
                     <span className="shot-open">
                       {project.liveLabel}
@@ -102,7 +105,14 @@ export default function Work() {
 
                   {project.mobile && (
                     <span className="shot-phone" aria-hidden="true">
-                      <img src={base + project.mobile} alt="" loading="lazy" decoding="async" />
+                      <img
+                        src={base + project.mobile}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        ref={(node) => { if (node?.complete) node.classList.add('is-loaded') }}
+                        onLoad={(event) => event.currentTarget.classList.add('is-loaded')}
+                      />
                     </span>
                   )}
                 </a>

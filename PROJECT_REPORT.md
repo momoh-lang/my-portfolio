@@ -6,6 +6,84 @@ Live site: https://momoh-lang.github.io/my-portfolio/
 
 ---
 
+# Premium motion refinement (25 December 2026)
+
+Scope: opening motion, continuous life, project presentation and hero cohesion.
+No rebuild: the real projects, Spacekit band, hero image, deployment workflow and
+earlier documentation stayed as they were.
+
+## Opening
+
+- The curtain move is now a CSS animation, not a timer-driven class. A slow first
+  frame could apply the open state and the removal in the same paint, which made
+  the old version jump. The panel now leaves on its own `animationend` event, with
+  a fallback that waits for a still-running animation instead of cutting it short.
+- Each cream half carries a light band on its cut, drawn along the exact diagonal,
+  so the seam reads as a lit edge. The halves slide out over 2 s and fade near the
+  end (62 % to 100 %), so the hero arrives gradually instead of in one cut.
+- The hero panel fades and settles from scale 1.012 over 1.5 s and the photo zooms
+  from 1.12 to 1 over 3.4 s. Both start at 0.15 s, under the moving curtain.
+- The two name lines rise from 116 % with a small rotate and scale in 1.5 s
+  (0.82 s and 1 s delays) and a stronger ease-out.
+- The signature is written on: a hard clip sweep opens from left to right over
+  1.75 s starting at 1.28 s.
+- Intro (1.5 s), buttons (1.68 s), contact icons (1.86 s) and the section nav
+  (1.95 s) now arrive one after another, not as one block.
+- The finale is stable: after the animation the hero sits at opacity 1 with no
+  transform left on the panel.
+
+## Continuous motion
+
+- New `Ambient.jsx`: three violet light pools (38–54 s drifts) and twelve tiny
+  motes that rise and fade. Fixed layer, pointer-events off, behind the content.
+- Hero floaters went from four to six and now shift a little with the scroll.
+- Section reveals add a short blur (9 px) to the rise, with the existing stagger.
+- Project screenshots fade in when the image is ready and hold a slow 8 s settle.
+  Hover adds a light sweep and a slow pan down the real page.
+- Reduced motion hides the curtain and the ambient layer, and shows the final
+  hero at once.
+
+## Project presentation
+
+- The preview window lost its visible border and keeps a 5 px radius; a thin ring
+  turns the project accent on hover, with an accent shadow. The site content is
+  therefore the strongest shape, not the frame.
+- Desktop previews returned to 4/3 so more of each real page is visible.
+- The phone overlay, giant number, accent chips, live links and status labels are
+  unchanged. Below 960 px the status label moves under the frame, clear of the
+  site's own navigation inside the screenshot.
+
+## Checks run
+
+- `bun run build` passes: 49 modules, CSS 32.6 kB, app 171 kB, Spacekit chunk
+  746 kB (196 kB gzip).
+- No horizontal overflow at 1440, 1366, 768, 390 and 360 px.
+- No console errors and no page errors on desktop and mobile loads.
+- Desktop and mobile screenshots at 4.8 s show the final hero: panel opacity 1,
+  photo loaded at 1600 px wide, name box inside the panel, signature at clip 0.
+- Reduced motion: no loader, ambient layer `display: none`, panel opacity 1.
+- Opening recorded at 1280×720 in Chromium; frames extracted every 0.2 s show the
+  closed curtain, the light diagonal seam, the split and the photo underneath.
+
+## Not verified / limits
+
+- The encoded recording lags behind the page: in the video the hero panel appears
+  later than the DOM state reports. Timing was therefore checked from computed
+  styles and static screenshots, not from the video alone.
+- No exact match with the TikTok reference is claimed. Element order and the
+  curtain geometry follow the earlier frame study; the new timing was set here and
+  was not compared side by side with a fresh recording of the reference.
+- Not tested on Firefox, Safari or a real phone. Headless Chromium only.
+- Real-device frame rate on a low-end phone was not measured.
+
+## Still open
+
+1. Review the opening on a real phone at normal speed.
+2. Decide if the signature font matches the handwritten mark in the reference.
+3. A 1200×630 raster Open Graph image is still missing.
+
+---
+
 # Visual correction and real projects (24 December 2026, final round)
 
 ## What was wrong

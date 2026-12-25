@@ -89,6 +89,8 @@ export default function Hero() {
           fetchPriority="high"
         />
         <div className="hero-shade" />
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-grain" aria-hidden="true" />
 
         <span className="hero-badge" aria-hidden="true">MH</span>
 
@@ -128,6 +130,8 @@ export default function Hero() {
           <i className="f f2" />
           <i className="f f3" />
           <i className="f f4" />
+          <i className="f f5" />
+          <i className="f f6" />
         </div>
 
         <h1 className="hero-name">
