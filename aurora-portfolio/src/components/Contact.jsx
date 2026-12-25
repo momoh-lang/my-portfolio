@@ -1,6 +1,20 @@
+import { useState } from 'react'
 import { contact, profile } from '../data/content.js'
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Clipboard unavailable; fall back to mailto.
+      window.location.href = profile.links.email
+    }
+  }
+
   return (
     <section id="contact" className="section contact">
       <p className="label" data-reveal>{contact.label}</p>
@@ -14,7 +28,22 @@ export default function Contact() {
       <div className="contact-grid">
         <p className="lede" data-reveal style={{ '--i': 2 }}>{contact.text}</p>
 
-        <ul className="channels" data-reveal style={{ '--i': 3 }}>
+        <div className="contact-primary" data-reveal style={{ '--i': 3 }}>
+          <span className="contact-primary-label">Email me directly</span>
+          <a className="contact-primary-email" href={profile.links.email}>
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            className="contact-copy"
+            onClick={copyEmail}
+            aria-live="polite"
+          >
+            {copied ? 'Copied' : 'Copy email'}
+          </button>
+        </div>
+
+        <ul className="channels" data-reveal style={{ '--i': 4 }}>
           {contact.channels.map((channel) => (
             <li key={channel.key}>
               <a

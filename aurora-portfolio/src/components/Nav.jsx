@@ -33,6 +33,7 @@ export default function Nav() {
         </a>
 
         <p className="bar-status">
+          <span className="status-dot" aria-hidden="true" />
           {hero.availability.map((line) => (
             <span key={line}>{line}</span>
           ))}
