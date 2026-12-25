@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1e7d6">
+<meta name="description" content="ORIGIN ROAST — a fictional specialty coffee roaster. Shop filter and espresso roasts, read brew guides and try the cart. Concept project.">
+<title>ORIGIN ROAST — Small batches, honest coffee</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Karla:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<header class="head" id="head">
+  <a class="mark" href="#top" aria-label="ORIGIN ROAST home">
+    <span class="mark-badge">O</span>
+    <span class="mark-text">ORIGIN<br><i>ROAST</i></span>
+  </a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#shop">Shop</a>
+    <a href="#brew">Brew</a>
+    <a href="#story">Story</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog" aria-controls="cart">
+    <span>Bag</span>
+    <i id="cartCount" aria-live="polite">0</i>
+  </button>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="tag"><span>●</span> Roasted in Cairo · Small batches · Fictional brand</p>
+      <h1>Coffee with<br><em>a paper trail.</em></h1>
+      <p class="intro">Every bag names the farm, the altitude and the roast date. No blends hidden behind a colour. Order before Tuesday, we roast on Wednesday.</p>
+      <div class="hero-row">
+        <a class="btn" href="#shop">Shop the roast list <span aria-hidden="true">→</span></a>
+        <p class="roast-note">NEXT ROAST<br><b>Wednesday</b></p>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="bag">
+        <span class="bag-top">ORIGIN ROAST</span>
+        <span class="bag-name">HALCYON</span>
+        <span class="bag-meta">ETHIOPIA · 1 900 M<br>WASHED · LIGHT</span>
+        <span class="bag-stamp">LOT 014</span>
+      </div>
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1100&q=80" alt="Freshly roasted coffee beans filling the frame" width="1100" height="1300">
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Roast date, not a best-before</span><i>/</i><span>Ground to order</span><i>/</i><span>Six lots, no filler</span><i>/</i><span>Roasted in Cairo</span><i>/</i>
+      <span>Roast date, not a best-before</span><i>/</i><span>Ground to order</span><i>/</i><span>Six lots, no filler</span><i>/</i><span>Roasted in Cairo</span><i>/</i>
+    </div>
+  </div>
+
+  <section class="section shop" id="shop">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">THE ROAST LIST</p>
+        <h2>Six lots.<br>Pick a lane.</h2>
+      </div>
+      <p class="head-note">Filter by roast level or brew style. Tap a bag for tasting notes, weight and grind. This is a front-end demo: the cart works, the payment does not exist.</p>
+    </div>
+
+    <div class="controls">
+      <div class="chips" id="chips" role="group" aria-label="Filter by roast">
+        <button class="chip is-active" type="button" data-roast="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-roast="Light" aria-pressed="false">Light</button>
+        <button class="chip" type="button" data-roast="Medium" aria-pressed="false">Medium</button>
+        <button class="chip" type="button" data-roast="Dark" aria-pressed="false">Dark</button>
+        <button class="chip" type="button" data-roast="Decaf" aria-pressed="false">Decaf</button>
+      </div>
+      <label class="sort">
+        <span class="sr-only">Sort products</span>
+        <select id="sort">
+          <option value="default">Roast order</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="result" id="result" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>Nothing in that lane.</h3>
+      <p>Try another roast level.</p>
+      <button class="btn btn-small" type="button" id="reset">Show all six</button>
+    </div>
+  </section>
+
+  <section class="section brew" id="brew">
+    <div class="brew-intro">
+      <p class="eyebrow">BREW NOTES</p>
+      <h2>Numbers,<br>then taste.</h2>
+      <p>Dial in with a recipe, then adjust to what is in the cup. These are the ratios we use at the bar, not rules from a packet.</p>
+    </div>
+    <div class="brews">
+      <article class="brew-card">
+        <div class="brew-top"><span>01</span><b>V60 · Filter</b></div>
+        <dl>
+          <div><dt>Coffee</dt><dd>15 g</dd></div>
+          <div><dt>Water</dt><dd>250 g at 94°C</dd></div>
+          <div><dt>Time</dt><dd>2:45</dd></div>
+        </dl>
+        <p>Medium-fine. Bloom 50 g for 40 seconds, then two pours. Expect tea-like body and a long finish.</p>
+      </article>
+      <article class="brew-card">
+        <div class="brew-top"><span>02</span><b>Espresso</b></div>
+        <dl>
+          <div><dt>Dose</dt><dd>18 g in</dd></div>
+          <div><dt>Yield</dt><dd>36 g out</dd></div>
+          <div><dt>Time</dt><dd>27–30 s</dd></div>
+        </dl>
+        <p>Start at 1:2. If it runs sour, grind finer. If it turns bitter and dry, back off a little.</p>
+      </article>
+      <article class="brew-card">
+        <div class="brew-top"><span>03</span><b>French press</b></div>
+        <dl>
+          <div><dt>Coffee</dt><dd>30 g</dd></div>
+          <div><dt>Water</dt><dd>500 g at 96°C</dd></div>
+          <div><dt>Time</dt><dd>4:00</dd></div>
+        </dl>
+        <p>Coarse grind. Stir once at 1:00, press slowly at 4:00, and pour everything out so it stops extracting.</p>
+      </article>
+    </div>
+    <figure class="brew-img">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1300&q=80" alt="Pour-over coffee being brewed with a gooseneck kettle" loading="lazy" width="1300" height="800">
+    </figure>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="story-copy">
+      <p class="eyebrow">THE STORY</p>
+      <h2>One drum,<br>two people.</h2>
+      <p>ORIGIN ROAST started as a home roaster in a garage in Maadi. The idea was simple: buy small lots, roast them light enough to taste the farm, and write the roast date on the bag.</p>
+      <p>We still roast in 12 kg batches. When a lot is finished, it comes off the list. That is the whole business plan, and it is also the reason the list is short.</p>
+      <p class="fine">ORIGIN ROAST is a fictional brand created for this portfolio. No coffee is sold, no orders are fulfilled and no payments are processed.</p>
+    </div>
+    <div class="story-media">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80" alt="Three cups of coffee on a wooden table with plants" loading="lazy" width="1000" height="1300">
+      <span class="story-badge">12 KG / BATCH</span>
+    </div>
+  </section>
+
+  <section class="section visit" id="visit">
+    <div>
+      <p class="eyebrow">VISIT</p>
+      <h2>The bar.</h2>
+      <p class="visit-text">A six-seat counter, one grinder, and a filter menu that changes with the lot. Fictional address, shown as a design placeholder.</p>
+      <dl class="visit-facts">
+        <div><dt>Address</dt><dd>12 Example Street, Maadi, Cairo</dd></div>
+        <div><dt>Open</dt><dd>Sat–Thu · 08:00–17:00</dd></div>
+        <div><dt>Roast day</dt><dd>Wednesday</dd></div>
+      </dl>
+    </div>
+    <div class="visit-card">
+      <span class="visit-kicker">CURRENT FILTER</span>
+      <h3>Halcyon</h3>
+      <p>Ethiopia · washed · light</p>
+      <p class="notes">Jasmine, white peach, a clean finish.</p>
+      <button class="btn" type="button" data-open="halcyon">Look at this lot <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="mark" href="#top"><span class="mark-badge">O</span><span class="mark-text">ORIGIN<br><i>ROAST</i></span></a>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#brew">Brew</a><a href="#story">Story</a><a href="#visit">Visit</a></nav>
+  </div>
+  <p>Fictional specialty coffee concept. Product names, prices and the address are invented. Photography from Unsplash. The cart is stored in your browser only.</p>
+  <div class="foot-meta"><span>© 2026 ORIGIN ROAST — concept</span><span>Design &amp; build: Mohamed Hafez</span></div>
+</footer>
+
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="backdrop" data-close aria-hidden="true"></div>
+  <div class="panel">
+    <header class="panel-head">
+      <h2 id="cartTitle">Your bag</h2>
+      <button class="close" type="button" data-close aria-label="Close bag">✕</button>
+    </header>
+    <div class="panel-body" id="cartBody"></div>
+    <div class="panel-foot" id="cartFoot">
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">EGP 0</dd></div>
+        <div><dt>Roasting &amp; packing</dt><dd>Included</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="total">EGP 0</dd></div>
+      </dl>
+      <button class="btn btn-block" type="button" id="checkout">Place demo order</button>
+      <p class="demo">Demo only. No payment, no delivery, no data leaves this page.</p>
+    </div>
+  </div>
+</aside>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

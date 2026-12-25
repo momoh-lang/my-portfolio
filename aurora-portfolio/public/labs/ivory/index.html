@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="description" content="IVORY CLINIC — a fictional dental practice concept. Services, a clear appointment request flow and an FAQ. Demonstration only.">
+<title>IVORY CLINIC — Calm, careful dentistry</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+
+<header class="head" id="head">
+  <a class="brand" href="#top" aria-label="IVORY CLINIC home">
+    <span class="brand-mark" aria-hidden="true"><i></i></span>
+    <span class="brand-text">IVORY<em>clinic</em></span>
+  </a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#services">Services</a>
+    <a href="#clinic">The clinic</a>
+    <a href="#faq">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="head-cta" href="#book">Request an appointment</a>
+  <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="tag">GENERAL &amp; COSMETIC DENTISTRY · CONCEPT PRACTICE</p>
+      <h1>A quiet room,<br>a careful pair<br><em>of hands.</em></h1>
+      <p class="lede">Fictional practice, realistic experience: clear explanations, unhurried appointments, and a plan you can read before anything begins. No pressure, no upselling.</p>
+      <div class="hero-row">
+        <a class="btn" href="#book">Request an appointment</a>
+        <a class="link" href="#services">See what we do</a>
+      </div>
+      <ul class="hero-facts">
+        <li><b>45 min</b><span>First consultation</span></li>
+        <li><b>Same week</b><span>Most requests</span></li>
+        <li><b>Step by step</b><span>Written treatment plan</span></li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="Bright dental treatment room with white cabinetry" width="1200" height="900">
+      <div class="hero-note">
+        <span class="note-k">CONCEPT SITE</span>
+        <p>This is a design demonstration. It is not a real clinic and does not provide medical care.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bar" aria-label="Practice facts">
+    <div><span>Practice</span><b>Ivory Clinic</b></div>
+    <div><span>Approach</span><b>Prevention first</b></div>
+    <div><span>Appointments</span><b>By request</b></div>
+    <div><span>Status</span><b>Fictional demo</b></div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">SERVICES</p>
+        <h2>Four things,<br>done properly.</h2>
+      </div>
+      <p class="head-note">A short list on purpose. Each service explains what happens, how long it takes, and what it costs in this fictional price guide.</p>
+    </div>
+
+    <div class="service-list" id="serviceList">
+      <article class="service">
+        <button class="service-toggle" type="button" aria-expanded="true" aria-controls="svc-1">
+          <span class="s-num">01</span>
+          <span class="s-name">Examination &amp; cleaning</span>
+          <span class="s-meta">45 min</span>
+          <span class="s-plus" aria-hidden="true"></span>
+        </button>
+        <div class="service-body" id="svc-1">
+          <p>A full check of teeth, gums and bite, followed by a gentle scale and polish. You leave with a written summary and, if needed, a plan for the next visit.</p>
+          <ul>
+            <li>Digital X-rays only when clinically useful</li>
+            <li>No treatment started on the same day without your agreement</li>
+            <li>Illustrative fee: EGP 900</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service">
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="svc-2">
+          <span class="s-num">02</span>
+          <span class="s-name">Fillings &amp; repairs</span>
+          <span class="s-meta">30–60 min</span>
+          <span class="s-plus" aria-hidden="true"></span>
+        </button>
+        <div class="service-body" id="svc-2" hidden>
+          <p>Tooth-coloured fillings for decay or a chipped edge. We explain the option, the alternative, and what happens if you choose to wait.</p>
+          <ul>
+            <li>Local anaesthetic, checked before we start</li>
+            <li>Shade matched to the neighbouring tooth</li>
+            <li>Illustrative fee: from EGP 1,400</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service">
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="svc-3">
+          <span class="s-num">03</span>
+          <span class="s-name">Root canal treatment</span>
+          <span class="s-meta">1–2 visits</span>
+          <span class="s-plus" aria-hidden="true"></span>
+        </button>
+        <div class="service-body" id="svc-3" hidden>
+          <p>For a tooth that cannot settle on its own. The aim is to remove pain and keep the tooth, with a clear explanation of the success rate and the alternatives.</p>
+          <ul>
+            <li>Usually two appointments, never rushed</li>
+            <li>Follow-up review included</li>
+            <li>Illustrative fee: from EGP 3,200</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="service">
+        <button class="service-toggle" type="button" aria-expanded="false" aria-controls="svc-4">
+          <span class="s-num">04</span>
+          <span class="s-name">Whitening &amp; cosmetic</span>
+          <span class="s-meta">Consult + review</span>
+          <span class="s-plus" aria-hidden="true"></span>
+        </button>
+        <div class="service-body" id="svc-4" hidden>
+          <p>Staining, small gaps and worn edges. We start with a consultation and a realistic conversation about what whitening can and cannot change.</p>
+          <ul>
+            <li>Photographs and shade record before starting</li>
+            <li>Sensitivity plan included</li>
+            <li>Illustrative fee: from EGP 2,600</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <p class="disclaimer">Fees above are invented for this design concept. They are not a quotation and no treatment is offered.</p>
+  </section>
+
+  <section class="section clinic" id="clinic">
+    <figure class="clinic-media">
+      <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80" alt="Dentist explaining a scan to a seated patient" loading="lazy" width="1200" height="800">
+      <figcaption>The first appointment is a conversation before it is a procedure.</figcaption>
+    </figure>
+    <div class="clinic-copy">
+      <p class="eyebrow">THE CLINIC</p>
+      <h2>Built around<br>the nervous patient.</h2>
+      <p>Most people who delay a dental visit are not careless. They are worried about pain, cost, or being talked into treatment they do not understand. The clinic concept is built backwards from that worry.</p>
+      <dl class="clinic-facts">
+        <div><dt>First visit</dt><dd>Talk, examine, explain. No drills unless you agree.</dd></div>
+        <div><dt>Costs</dt><dd>A written estimate before anything starts.</dd></div>
+        <div><dt>Stopping</dt><dd>You can pause the appointment at any point.</dd></div>
+      </dl>
+      <p class="fine">IVORY CLINIC is a fictional practice created for a portfolio demonstration. No real clinicians, certifications or patient records are represented.</p>
+    </div>
+  </section>
+
+  <section class="section book" id="book">
+    <div class="book-copy">
+      <p class="eyebrow">APPOINTMENTS</p>
+      <h2>Request<br>a time.</h2>
+      <p>Tell us what is bothering you and when you are free. This form validates your details and shows a confirmation in the browser. It sends nothing and stores nothing.</p>
+      <p class="privacy">Do not enter real medical information. This is a public demonstration page.</p>
+    </div>
+    <form class="form" id="bookForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <span class="err" data-for="name"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <span class="err" data-for="email"></span>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="service">Reason for visit</label>
+          <select id="service" name="service" required>
+            <option value="">Choose one</option>
+            <option>Examination &amp; cleaning</option>
+            <option>Pain or a broken tooth</option>
+            <option>Root canal question</option>
+            <option>Whitening or cosmetic</option>
+            <option>Not sure yet</option>
+          </select>
+          <span class="err" data-for="service"></span>
+        </div>
+        <div class="field">
+          <label for="when">Preferred time</label>
+          <select id="when" name="when">
+            <option>Morning</option>
+            <option>Early afternoon</option>
+            <option>Late afternoon</option>
+            <option>Any time</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="notes">Anything we should know? <span>(optional, no medical details)</span></label>
+        <textarea id="notes" name="notes" rows="3" placeholder="For example: I would like a quiet appointment."></textarea>
+      </div>
+      <button class="btn btn-block" type="submit">Send request</button>
+      <p class="form-note">Demo only · no appointment is booked.</p>
+      <div class="form-done" id="done" role="status" hidden></div>
+    </form>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="faq-head">
+      <p class="eyebrow">QUESTIONS</p>
+      <h2>Before you<br>ask.</h2>
+      <p>Short answers to the things people usually want to know before a first visit.</p>
+    </div>
+    <div class="acc" id="acc">
+      <div class="acc-item">
+        <button type="button" aria-expanded="false"><span>Does the first visit hurt?</span><i aria-hidden="true"></i></button>
+        <div class="acc-body" hidden><p>In this concept, the first appointment is an examination and a conversation. No treatment starts unless you agree, and you can stop at any point.</p></div>
+      </div>
+      <div class="acc-item">
+        <button type="button" aria-expanded="false"><span>How much will it cost?</span><i aria-hidden="true"></i></button>
+        <div class="acc-body" hidden><p>You get a written estimate before treatment. The prices on this page are illustrative for the demo and are not a quotation.</p></div>
+      </div>
+      <div class="acc-item">
+        <button type="button" aria-expanded="false"><span>Can I bring someone with me?</span><i aria-hidden="true"></i></button>
+        <div class="acc-body" hidden><p>Yes. A second pair of ears is useful, especially when a plan is being explained. Seating is available beside the chair.</p></div>
+      </div>
+      <div class="acc-item">
+        <button type="button" aria-expanded="false"><span>Is this a real clinic?</span><i aria-hidden="true"></i></button>
+        <div class="acc-body" hidden><p>No. IVORY CLINIC is a fictional brand built to demonstrate interface design and front-end development. No medical services are provided.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div>
+      <p class="eyebrow">CONTACT</p>
+      <h2>Find us.</h2>
+      <p class="contact-copy">A fictional address and phone number, shown only to demonstrate the layout. Do not use them for real enquiries.</p>
+    </div>
+    <dl class="contact-grid">
+      <div><dt>Address</dt><dd>24 Example Road, Zamalek, Cairo</dd></div>
+      <div><dt>Phone</dt><dd>+20 000 000 0000</dd></div>
+      <div><dt>Email</dt><dd>hello@ivory.example</dd></div>
+      <div><dt>Hours</dt><dd>Sun–Thu · 09:00–18:00</dd></div>
+      <div><dt>Parking</dt><dd>Street parking after 17:00</dd></div>
+      <div><dt>Access</dt><dd>Ground floor, step-free entrance</dd></div>
+    </dl>
+    <a class="btn" href="#book">Request an appointment</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><i></i></span><span class="brand-text">IVORY<em>clinic</em></span></a>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#clinic">The clinic</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  </div>
+  <p>Fictional dental practice concept. No real clinicians, certifications, reviews or patient data. Photography from Unsplash. This page does not collect or transmit personal information.</p>
+  <div class="foot-meta"><span>© 2026 IVORY CLINIC — concept</span><span>Design &amp; build: Mohamed Hafez</span></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

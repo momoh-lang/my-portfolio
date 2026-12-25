@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0e0c">
+<meta name="description" content="VANTA ESTATES — a fictional architecture-led estate agency. Six residences, filters, galleries and a viewing request flow. Concept project.">
+<title>VANTA ESTATES — Residences of consequence</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#residences">Skip to residences</a>
+
+<header class="bar" id="bar">
+  <a class="logo" href="#top" aria-label="VANTA ESTATES home">
+    <svg viewBox="0 0 28 28" width="22" height="22" aria-hidden="true"><path d="M3 5h5l6 15 6-15h5L16 25h-4L3 5Z" fill="currentColor"/></svg>
+    <span>VANTA <i>ESTATES</i></span>
+  </a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#residences">Residences</a>
+    <a href="#approach">Approach</a>
+    <a href="#story">Studio</a>
+    <a href="#enquire">Enquire</a>
+  </nav>
+  <a class="bar-cta" href="#enquire">Private viewing</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span></span> Cairo · Selected residences · 2026</p>
+      <h1>Quiet<br><em>architecture</em><br>for loud lives.</h1>
+      <p class="lede">A fictional estate agency for people who read a floor plan the way others read a menu. Six residences, each one chosen for light, proportion and silence.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#residences">View the collection <span aria-hidden="true">→</span></a>
+        <a class="link" href="#approach">Our approach</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1500&q=80" alt="Modern timber and glass house at dusk, lit from inside" width="1500" height="1000">
+      <figcaption>
+        <span>01 / Palm House</span>
+        <span>New Cairo</span>
+      </figcaption>
+    </figure>
+    <p class="vertical" aria-hidden="true">VANTA ESTATES · CONCEPT · NOT A REAL AGENCY</p>
+  </section>
+
+  <section class="strip" aria-label="Agency facts">
+    <div><span>Residences</span><b>06</b></div>
+    <div><span>Average build year</span><b>2024</b></div>
+    <div><span>Viewings handled</span><b>By request</b></div>
+    <div><span>Status</span><b>Fictional demo</b></div>
+  </section>
+
+  <section class="section" id="residences">
+    <div class="head">
+      <div>
+        <p class="kicker"><span></span> The collection</p>
+        <h2>Six houses,<br>no duplicates.</h2>
+      </div>
+      <p class="head-note">Filter by type or bedrooms. Every listing opens a full gallery, floor details and a viewing request. Prices are illustrative for this concept.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter residences">
+      <div class="chips" id="chips">
+        <button class="chip is-active" type="button" data-type="all" aria-pressed="true">All residences</button>
+        <button class="chip" type="button" data-type="Villa" aria-pressed="false">Villas</button>
+        <button class="chip" type="button" data-type="Penthouse" aria-pressed="false">Penthouses</button>
+        <button class="chip" type="button" data-type="Townhouse" aria-pressed="false">Townhouses</button>
+      </div>
+      <label class="select-wrap">
+        <span class="sr-only">Minimum bedrooms</span>
+        <select id="beds">
+          <option value="0">Any bedrooms</option>
+          <option value="3">3+ bedrooms</option>
+          <option value="4">4+ bedrooms</option>
+          <option value="5">5+ bedrooms</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="list" id="list"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>No residence matches that.</h3>
+      <p>Try a different type or fewer bedrooms.</p>
+      <button class="btn btn-sm" type="button" id="reset">Clear filters</button>
+    </div>
+  </section>
+
+  <section class="figures">
+    <figure class="wide">
+      <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=80" alt="Bright living room with glass walls and a timber staircase" loading="lazy" width="1400" height="900">
+    </figure>
+    <div class="figures-copy">
+      <p class="kicker"><span></span> Interiors</p>
+      <h2>Rooms that<br>hold the day.</h2>
+      <p>We do not stage houses to look busy. We show the empty room, the ceiling height, the path of the sun at 4pm. A buyer should feel the house before reading a single word about it.</p>
+    </div>
+    <figure class="tall">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1100&q=80" alt="White modern villa with a pool and palm trees" loading="lazy" width="1100" height="1400">
+    </figure>
+  </section>
+
+  <section class="section approach" id="approach">
+    <div class="head">
+      <div>
+        <p class="kicker"><span></span> The approach</p>
+        <h2>Three rules,<br>kept simple.</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>01</b><h3>Read the plan</h3><p>We start with orientation, light and circulation. A floor plan tells you more than a brochure ever will.</p></li>
+      <li><b>02</b><h3>Visit at two hours</h3><p>Morning and late afternoon. A house that works at both times is a house you can live in.</p></li>
+      <li><b>03</b><h3>Ask the boring questions</h3><p>Water pressure, service charges, the neighbours' windows. The answers decide more than the finishes.</p></li>
+    </ol>
+  </section>
+
+  <section class="section story" id="story">
+    <div class="story-media">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Minimal living room with timber wall and grey sofa" loading="lazy" width="1200" height="900">
+    </div>
+    <div class="story-copy">
+      <p class="kicker"><span></span> Studio</p>
+      <h2>A small desk,<br>six houses.</h2>
+      <p>VANTA is a two-person practice: one architect, one agent. We keep the list short on purpose. If a house is not worth the drive, it is not on this page.</p>
+      <dl class="story-facts">
+        <div><dt>Based</dt><dd>New Cairo, Egypt</dd></div>
+        <div><dt>Founded</dt><dd>2019 · fictional</dd></div>
+        <div><dt>Focus</dt><dd>Modern residential</dd></div>
+      </dl>
+      <p class="fine">VANTA ESTATES is a design concept. It is not a licensed brokerage, and no listing, price or address describes a real property.</p>
+    </div>
+  </section>
+
+  <section class="section enquire" id="enquire">
+    <div class="enquire-copy">
+      <p class="kicker"><span></span> Enquire</p>
+      <h2>Request a<br>private viewing.</h2>
+      <p>Tell us which residence and when. This form is a front-end demonstration: it validates your input, shows a confirmation, and sends nothing. No data leaves your browser.</p>
+      <dl class="contact">
+        <div><dt>Email</dt><dd>studio@vanta.example</dd></div>
+        <div><dt>Phone</dt><dd>+20 000 000 0000</dd></div>
+        <div><dt>Hours</dt><dd>Sun–Thu · 10:00–18:00</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+        <span class="error" data-for="name"></span>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="error" data-for="email"></span>
+      </div>
+      <div class="field">
+        <label for="property">Residence</label>
+        <select id="property" name="property" required></select>
+        <span class="error" data-for="property"></span>
+      </div>
+      <div class="field">
+        <label for="message">When would you like to visit?</label>
+        <textarea id="message" name="message" rows="3" placeholder="A weekday afternoon, or a specific date…"></textarea>
+      </div>
+      <button class="btn" type="submit">Send request</button>
+      <p class="form-note">Demo only · no request is transmitted.</p>
+      <div class="form-done" id="formDone" role="status" hidden></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="logo" href="#top"><svg viewBox="0 0 28 28" width="20" height="20" aria-hidden="true"><path d="M3 5h5l6 15 6-15h5L16 25h-4L3 5Z" fill="currentColor"/></svg><span>VANTA <i>ESTATES</i></span></a>
+    <nav aria-label="Footer"><a href="#residences">Residences</a><a href="#approach">Approach</a><a href="#story">Studio</a><a href="#enquire">Enquire</a></nav>
+  </div>
+  <p>Fictional real-estate concept built as a portfolio demonstration. Architecture photography from Unsplash. No real properties, brokerage services or transactions.</p>
+  <div class="foot-meta"><span>© 2026 VANTA ESTATES — concept</span><span>Design &amp; build: Mohamed Hafez</span></div>
+</footer>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
