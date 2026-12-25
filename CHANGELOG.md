@@ -1,5 +1,43 @@
 # Changelog
 
+## 25 December 2026 — Reference-led interactive identity
+
+Built from the new 59 s TikTok reference, frame by frame (`REFERENCE_ANALYSIS.md`).
+No project content was invented and the real screenshots and links stayed.
+
+### Added
+
+- `IntroScene.jsx` — a real Three.js voxel `M`: two legs and two diagonals made of
+  92 cubes on a dark brick wall, slow camera dolly, violet key and rim light, then a
+  burst toward the lens. Drawn with one `InstancedMesh`; disposed after the fade.
+- `HeroObject.jsx` — an abstract identity core: iridescent torus knot, three orbit
+  lines and floating shards that follow the pointer. One renderer, paused offscreen
+  and when the tab is hidden.
+- `Topography.jsx` — generated SVG contour fields for the hero.
+- `lib/theme.js` — light and deep-violet themes, saved in `localStorage`, switched
+  with the View Transitions API when available.
+- Full-bleed dark contact close with the name at poster scale.
+- `REFERENCE_ANALYSIS.md` and `SPACEKIT_INTEGRATION.md`.
+
+### Changed
+
+- The cream curtain is replaced by the voxel opening (2.9 s plus 0.95 s fade).
+- Hero is now a light cream gallery: name across the composition, abstract 3D core,
+  contour terrain, availability line, copy, two CTAs, contact links.
+- Top bar: brand left, links centred, theme control and “Start a project” right.
+- Projects are full-width stacked panels that stick and overlap while scrolling.
+  Each has its own colour, huge name, status, real screenshot, copy and links.
+- About, Services and Technologies follow the light/dark tokens. Contact stays dark.
+- Spacekit band now loads its chunk only when the band nears the viewport.
+- Fonts: Syne added for display; Mrs Saint Delafield removed with the old signature.
+- Dependencies: removed unused `@react-three/fiber`, `@react-three/drei` and `gsap`.
+
+### Kept
+
+- NOVA, Sayyed Kebda, GYM-BRO and DEV MASTER data, screenshots, statuses and links.
+- Spacekit implementation and deployment workflow.
+- Reduced-motion support, custom cursor, scroll reveals, real contact channels.
+
 ## 24 December 2026 — Real projects and the reference opening
 
 ### Changed

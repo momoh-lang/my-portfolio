@@ -1,74 +1,102 @@
 # Tech stack
 
+Updated 25 December 2026.
+
 ## Runtime
 
 | Layer | Choice | Version |
 | --- | --- | --- |
 | UI library | React | 18.3.1 |
-| Build tool | Vite | 5.4.10 (5.4.21 installed) |
-| 3D space engine | spacekit.js | 0.1.1 |
+| Build tool | Vite | 5.4.21 |
+| 3D | Three.js | 0.169.0 |
+| Astronomy | spacekit.js | 0.1.1 |
 | Styling | Plain CSS (`src/styles.css`) | — |
-| Fonts | Space Grotesk, Instrument Serif, JetBrains Mono (Google Fonts) | — |
+| TypeScript | Not used | — |
 
 ## Dependencies
 
-`package.json` keeps only what the site ships:
+`package.json` keeps only what ships:
 
 - `react`, `react-dom` — UI.
-- `spacekit.js` — the hero space simulation. It bundles its own Three.js 0.135 and
-  postprocessing, so the site does not import Three.js separately.
+- `three` — the voxel opening (`IntroScene`) and the hero sculpture (`HeroObject`).
+- `spacekit.js` — the lazy space band. It bundles its own Three.js 0.135.
 
-Removed during this rebuild: `@react-three/fiber`, `@react-three/drei`, `three`, `gsap`
-(no longer used), and the previous `i18n.jsx` / rain-drop components.
+`@react-three/fiber`, `@react-three/drei` and `gsap` are not used and are not listed.
+
+The opening and the sculpture use a hand-written `requestAnimationFrame` loop. The
+timelines are short (one intro, one object), so a timeline library was not needed.
+
+## Fonts
+
+Google Fonts, one request:
+
+- **Syne** 600/700/800 — display face, hero name, project names, contact poster.
+- **Space Grotesk** 300–700 — body, navigation, buttons, mobile hero name.
+- **Instrument Serif** italic — the “Developer” counterweight in About.
+- **JetBrains Mono** 400/500 — labels, numbers, status lines.
 
 ## Architecture
 
 ```
-index.html                  meta, Open Graph, JSON-LD, fonts
+index.html                  meta, theme bootstrap, fonts
 src/main.jsx                React root
-src/App.jsx                 page shell + scroll reveal + deep-link fix
-src/components/             one component per section + Loader, Cursor, ConceptFrame
-src/space/SpaceStage.jsx    Spacekit simulation, lazy-loaded chunk
-src/lib/spaceTextures.js    canvas-generated skybox and planet textures
-src/hooks/                  reduced motion, scroll reveal, active section
+src/App.jsx                 page shell, intro state, scroll reveal, deep links
+src/lib/theme.js            light/dark theme, storage, View Transition switch
+src/components/
+  Loader.jsx                fixed opening stage, 2.9 s + 0.95 s fade
+  IntroScene.jsx            Three.js voxel M, brick wall, camera dolly, burst
+  Hero.jsx                  topographic hero, name, copy, actions, dark mount gate
+  HeroObject.jsx            Three.js identity core, pointer motion, pause when unseen
+  Topography.jsx            generated SVG contour fields
+  Nav.jsx                   brand, centred links, theme control, Start a project
+  Work.jsx                  stacked sticky project panels with real screenshots
+  SpaceBand.jsx             lazy, viewport-gated wrapper for Spacekit
+  About / Services / Tech / Contact
+  Ambient.jsx               CSS light pools and motes
+  Cursor.jsx                custom pointer on fine-pointer devices
+src/space/SpaceStage.jsx    Spacekit simulation (separate chunk)
+src/lib/spaceTextures.js    Canvas-generated skybox and planet textures
 src/data/content.js         all text, links and project data
-src/styles.css              design tokens, layout, motion, breakpoints
-public/                     favicon.svg, og-image.svg
+src/styles.css              tokens, layout, themes, motion, breakpoints
 ```
 
-## 3D notes
+## WebGL contexts
 
-- `new Spacekit.Simulation(host, { camera, startPaused, jdPerSecond })` appends its own
-  canvas to `host`. The host is `.space-stage` (82% of the hero width, masked on the left).
-- Skybox and planet textures are generated in the browser with Canvas 2D, so the scene
-  makes no external asset requests.
-- No light source is created on purpose: with Spacekit's light path the sphere shader
-  renders the visible face almost black. Without lights the sphere uses a basic material
-  and reads as a lit gas giant.
-- Orbit controls are limited to drag: zoom and pan are off so the wheel keeps scrolling
-  the page.
-- `renderOnlyInViewport()` plus a `visibilitychange` handler stop the render loop when the
-  hero is off screen or the tab is hidden.
-- Loaded only when: WebGL is present, viewport ≥ 900 px, and reduced motion is not set.
-- Cleanup stops the simulation, disposes the renderer, forces context loss and removes the
-  canvas.
+1. Opening: own renderer, disposed at about 3.85 s.
+2. Hero sculpture: mounted 1.05 s after the opening starts to fade, so it never
+   overlaps the opening context.
+3. Spacekit: lazy, desktop-only, second context by necessity (see
+   `SPACEKIT_INTEGRATION.md`).
+
+## Theme
+
+`html[data-theme]` is set by an inline script before first paint and by
+`lib/theme.js` after a click. Tokens cover background, ink, lines, accents, hero,
+contours and buttons. The toggle uses the View Transitions API when available and a
+CSS token transition otherwise. Reduced motion skips the reveal.
+
+## Motion
+
+- CSS transitions and keyframes for the intro overlay, hero reveal, contours,
+  ambient pools and project hover.
+- One `requestAnimationFrame` loop per 3D scene, each paused when hidden or offscreen.
+- One IntersectionObserver for scroll reveals.
+- No GSAP, no animation library.
 
 ## Deployment
 
-- GitHub Pages, workflow `.github/workflows/deploy.yml` (root of the repository).
-- Builds `aurora-portfolio` with `npm ci && npm run build` on Node 20 and uploads
-  `aurora-portfolio/dist`.
-- Vite `base: '/my-portfolio/'` — required for project pages.
-- Live URL: https://momoh-lang.github.io/my-portfolio/
+- GitHub Pages, workflow `.github/workflows/deploy.yml`.
+- Build with Bun, publish `aurora-portfolio/dist` to the branch root (`main`).
+- Vite `base: '/my-portfolio/'`.
+- Live: https://momoh-lang.github.io/my-portfolio/
+- Backup branch from the first design: `backup/aurora-v1`.
 
 ## Commands
 
 ```bash
 cd aurora-portfolio
-npm install      # or: bun install
-npm run dev
-npm run build
-npm run preview
+bun install
+bun run dev
+bun run build
+bun run preview
 ```
-
-There is no TypeScript in this project, so no `tsc --noEmit` step exists.

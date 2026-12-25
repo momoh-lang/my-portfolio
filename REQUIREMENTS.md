@@ -1,5 +1,59 @@
 # Requirements — Mohamed Hafez Portfolio
 
+## Revision 3 — 25 December 2026
+
+Source: the new 59 s TikTok reference and the master prompt supplied with it.
+This revision replaces the earlier dark-only direction.
+
+### Identity and look
+
+- Light cream/lavender gallery is the default. A deep-violet night theme is the
+  second mode. Both must cover hero, navigation, sections and the 3D scene.
+- Oversized Syne display type, Space Grotesk body, JetBrains Mono labels, Instrument
+  Serif accent. No generic template cards.
+- The hero uses an abstract 3D identity core. No fake portrait.
+- Organic contour backgrounds, not random particles or glass panels.
+
+### Opening
+
+- Real 3D voxel `M` built from geometry, on a dark brick wall, with a camera move.
+- No jump between loader and hero. Reduced-motion and no-WebGL fallbacks.
+- Short: under 4 s, once per visit, never blocking pointer or scroll controls.
+
+### Theme
+
+- A visible light/dark control, saved between visits, with a coordinated transition
+  of background, type, lines, navigation, buttons and 3D environment.
+- Readable contrast in both modes.
+
+### Projects
+
+- Keep the four real projects, real screenshots, real statuses and live/repository
+  links. DEV MASTER keeps an honest typographic cover.
+- Full-width stacked panels with different colours and scales; not identical cards.
+- Real screenshots stay the dominant element; no CSS mock-ups.
+
+### 3D and performance
+
+- Three.js for the opening and the hero object. Spacekit.js stays a real, lazy,
+  viewport-gated scene. Document actual APIs in `SPACEKIT_INTEGRATION.md`.
+- One WebGL context at a time where practical. Stop rendering when hidden or offscreen.
+- Target hardware: Windows 10, i5, 8 GB RAM, SSD.
+
+### Responsive and checks
+
+- 1440, 1366, 768, 390 and 360 px. Zero horizontal overflow.
+- Production build, console inspection, reduced motion, menu, links, WebGL canvas.
+- Deploy and verify the live GitHub Pages URL.
+
+### Honesty
+
+- Never claim a reference match without a visual comparison. Mark unverified items.
+- Update `PROJECT_REPORT.md`, `TECH_STACK.md`, `CHANGELOG.md` and
+  `SPACEKIT_INTEGRATION.md` with the real state.
+
+---
+
 Source: “Master project prompt” supplied by the client on 24 December 2026.
 This file records what the site must do. `PROJECT_REPORT.md` records what is done.
 

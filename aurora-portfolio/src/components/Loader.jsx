@@ -1,66 +1,61 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import IntroScene from './IntroScene.jsx'
 
 /**
- * Opening curtain, built from the reference video: a cream panel with a soft
- * diagonal seam covers the viewport, then splits slowly away to reveal the dark
- * room. The halves fade as they leave so there is no hard cut.
- *
- * The move is a CSS animation, not a timer-driven class, so a slow first frame
- * cannot apply the open state and the removal in the same paint. The panel is
- * removed when the animation reports that it finished, with a safe fallback.
- * It never blocks the page: pointer events stay off.
+ * First visit only: a real voxel M assembles on a dark wall, then the cubes
+ * break toward the camera and the overlay fades into the hero. A later visit in
+ * the same session skips the stage. Reduced motion skips it too.
  */
-export default function Loader() {
+export default function Loader({ onDone }) {
   const [gone, setGone] = useState(false)
-  const ref = useRef(null)
+  const [leaving, setLeaving] = useState(false)
+  const finished = useRef(false)
+  const doneRef = useRef(onDone)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setGone(true)
-      return undefined
-    }
-    const node = ref.current
-    if (!node) return undefined
+    doneRef.current = onDone
+  }, [onDone])
 
-    let finished = false
-    const finish = () => {
-      if (finished) return
-      finished = true
-      setGone(true)
+  const finish = useCallback(() => {
+    if (finished.current) return
+    finished.current = true
+    doneRef.current?.()
+    setLeaving(true)
+    try {
+      sessionStorage.setItem('mh-intro', '1')
+    } catch {
+      /* storage can be blocked; the stage still closes */
     }
-    const onEnd = (event) => {
-      if (event.animationName === 'curtain-up') finish()
-    }
-
-    node.addEventListener('animationend', onEnd)
-    // Fallback only: if the animation never reports back, the curtain still
-    // leaves. If it is still running, wait for it instead of cutting it short.
-    const fallback = window.setTimeout(() => {
-      const animation = node.querySelector('.shard-a')?.getAnimations?.()[0]
-      if (!animation || animation.playState !== 'running') {
-        finish()
-        return
-      }
-      animation.finished.then(finish).catch(finish)
-    }, 8000)
-
-    return () => {
-      node.removeEventListener('animationend', onEnd)
-      window.clearTimeout(fallback)
-    }
+    window.setTimeout(() => setGone(true), 950)
   }, [])
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      finished.current = true
+      setGone(true)
+      const id = requestAnimationFrame(() => doneRef.current?.())
+      return () => cancelAnimationFrame(id)
+    }
+    // The stage has a fixed length, so the hero timing never depends on a
+    // scene frame, a slow texture or a background tab.
+    const timer = window.setTimeout(finish, 2900)
+    return () => window.clearTimeout(timer)
+  }, [finish])
 
   if (gone) return null
 
   return (
-    <div className="loader" aria-hidden="true" ref={ref}>
-      <span className="loader-shard shard-a">
-        <span className="loader-edge" />
-      </span>
-      <span className="loader-shard shard-b">
-        <span className="loader-edge" />
-      </span>
-      <span className="loader-seam" />
+    <div className={`intro ${leaving ? 'is-leaving' : ''}`} aria-hidden="true">
+      <IntroScene />
+      <div className="intro-ui">
+        <span className="intro-mark">MH</span>
+        <span className="intro-year">Portfolio — 2026</span>
+      </div>
+      <div className="intro-hint">
+        <span>Building the room</span>
+        <i><b /></i>
+      </div>
     </div>
   )
 }

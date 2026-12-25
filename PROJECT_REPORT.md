@@ -1,8 +1,122 @@
 # Project report — Mohamed Hafez Portfolio
 
-Report date: 24 December 2026
+Report date: 25 December 2026
 Repository: https://github.com/momoh-lang/my-portfolio
 Live site: https://momoh-lang.github.io/my-portfolio/
+
+---
+
+# Reference-led interactive portfolio (25 December 2026)
+
+Scope: opening, hero, theme, project presentation, Spacekit placement and the
+handoff documents. This is a redesign of the experience, not a new project build.
+The real projects, screenshots, links, deployment workflow and backup branch stayed.
+
+Reference: the new 59 s TikTok clip (`1000147933.mp4`). Frames were extracted and read
+at 0.2, 6, 9, 11, 13, 17, 21, 26, 30, 34, 38, 42, 46, 50, 54 and 58 s. The full table
+is in `REFERENCE_ANALYSIS.md`.
+
+## Implemented
+
+### Opening
+
+- A real Three.js voxel `M` on a dark procedural brick wall: two legs, two diagonals,
+  two layers deep, 92 cubes in one `InstancedMesh`.
+- Cubes fly in with a stagger, the camera dollies from 10.6 to 8.8, a violet point
+  light and a warm key light run across the wall, then the cubes burst toward the lens.
+- The overlay lasts 2.9 s and fades for 0.95 s. The 3D canvas is disposed before the
+  hero sculpture mounts, so the two contexts never overlap.
+- Mobile camera moves back with the viewport aspect so the whole M stays in frame.
+- Reduced motion skips the whole stage; no canvas is created.
+
+### Hero
+
+- Light cream gallery default, deep-violet theme second.
+- Generated SVG contour fields, soft wash, availability line, Syne name, abstract
+  3D core, intro copy, two CTAs and contact links.
+- The 3D core is an iridescent torus knot with three orbit rings and 26 shards.
+  It follows the pointer, pauses offscreen and on hidden tabs, and has a CSS fallback.
+- Name and copy animate only after the opening hands over.
+
+### Theme
+
+- `html[data-theme]` is set before first paint from `localStorage`.
+- Toggle uses the View Transitions API; without it, the CSS tokens transition.
+- Tokens cover background, ink, muted, lines, accents, hero, contours and buttons.
+- Tested light and dark on the hero, About, Services, Work and contact.
+
+### Projects
+
+- Real screenshots and data kept for NOVA, Sayyed Kebda, GYM-BRO and DEV MASTER.
+- Full-width panels with per-project colour, huge name, category, status, real
+  screenshot, summary, technology chips and live/source links.
+- Panels stick and overlap during scroll on desktop; stacked normally on mobile.
+- Desktop preview uses the real desktop capture; phones use the real mobile capture.
+- Hover sweeps a light band and pans down the real page. No CSS mock-ups.
+- DEV MASTER keeps a typographic cover and “No public link yet”.
+
+### Spacekit
+
+- Still a separate lazy chunk. It now mounts only when the band is within 320 px of
+  the viewport, not at page load. Actual APIs and limits: `SPACEKIT_INTEGRATION.md`.
+
+## Tested
+
+- `bun run build` passes: 54 modules, CSS 53.15 kB (11.83 kB gzip), app 657.59 kB
+  (180.39 kB gzip), Spacekit chunk 746.35 kB (196.29 kB gzip).
+- Production preview in Chromium: zero page errors, zero console errors.
+- No horizontal overflow at 1440, 1366, 768, 390 and 360 px, top and bottom.
+- Opening frames captured from the real canvas at 1.5 s and during the fade: bricks,
+  cubes, dither-free M and the hero underneath.
+- Theme toggle: `data-theme` becomes `dark`, `localStorage` is `dark`, hero background
+  becomes `rgb(20, 16, 32)`; light and dark sections inspected.
+- Mobile menu opens with five links and closes with Escape.
+- All in-page anchors resolve. Contact links unchanged and real.
+- Spacekit canvas appears in the band after scrolling; shadows and planet render.
+- Reduced motion: no intro, hero copy at opacity 1, page visible, no overflow.
+
+## Verified
+
+- Local production preview only. Browser: headless Chromium.
+- The opening and hero were inspected as still frames at desktop and mobile sizes.
+- The reference was compared frame by frame in structure, not side by side with a
+  recording of this site. No exact match is claimed.
+
+## Not implemented
+
+- A real portrait and the reference's holographic body scan. No portrait was supplied,
+  so the centre is an abstract 3D object. This is a deliberate difference.
+- GSAP timelines. The two 3D scenes use one short `requestAnimationFrame` loop each;
+  removing GSAP removed an unused dependency.
+- A third “purple” theme. The dark theme is the deep-violet variation.
+- A real 1200 × 630 raster Open Graph image.
+
+## Blocked
+
+None.
+
+## Known issues
+
+- The intro is about 3.85 s in total. Headless timing varies with WebGL start-up, so
+  frame captures at a fixed wall-clock time can land in a different phase.
+- At 1366 px the first name line is clipped by a few pixels at the panel edge. This
+  is intentional edge-to-edge type, but it is a tight fit.
+- Spacekit logs a warning about two Three.js copies and an info line about texture
+  resolution. Neither is an error.
+- Firefox, Safari and real phones were not tested.
+- Real frame rate on the i5 / 8 GB laptop was not measured.
+
+## Next steps
+
+1. Review the opening and theme switch on a real phone and on Firefox/Safari.
+2. Decide whether the 1366 px name should be 0.2 vw smaller.
+3. Add the raster Open Graph image.
+
+## Deployment
+
+Code and documentation were pushed to `main`; the GitHub Actions workflow builds and
+publishes `aurora-portfolio/dist` to the branch root. The live URL is checked after the
+workflow completes; see the delivery note for the run result.
 
 ---
 
