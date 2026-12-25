@@ -1,5 +1,18 @@
 # Requirements — Mohamed Hafez Portfolio
 
+## Design correction — 25 December 2026
+
+The client rejected the light gallery direction and asked for the previous look.
+
+- The dark room hero, previous top bar, alternating project rows and previous contact
+  are required again (restored from `e8232fe`).
+- The new Three.js voxel `M` opening stays.
+- No light/dark theme switch, no 3D identity core, no contour hero.
+- Real projects, screenshots, links, statuses and deployment stay unchanged.
+- The full reference-led version is kept on `backup/reference-v3` for reference only.
+
+---
+
 ## Revision 3 — 25 December 2026
 
 Source: the new 59 s TikTok reference and the master prompt supplied with it.

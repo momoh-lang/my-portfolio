@@ -1,5 +1,27 @@
 # Project report — Mohamed Hafez Portfolio
 
+# Design correction (25 December 2026)
+
+The reference-led light gallery direction was rejected after the client reviewed it.
+The live site is back to the dark room hero, the previous top bar, alternating project
+rows and the previous contact close. The only part kept from the new study is the
+Three.js voxel `M` opening.
+
+- Restored from commit `e8232fe`: Hero, Nav, Work, Contact, App, index and styles.
+- Kept: `IntroScene.jsx`, the fixed `.intro` overlay and its timer (2.9 s + fade).
+- Removed: the light/dark theme controller, the hero sculpture and the contour SVG.
+- The full reference-led version is preserved on the local branch `backup/reference-v3`
+  (commit `88878a9`). Nothing was force-pushed.
+- Deployment: commit `87db0d9`, GitHub Pages updated, live CSS cache key confirmed
+  `index-CKFIhsDV.css`. The live hero shows the room photo, signature, giant name and
+  the four real project rows. Live console has no errors; Spacekit logs its usual
+  warning and texture info only.
+- Not verified: the live desktop view was seen at a narrow browser panel and at a
+  scaled 1200 px viewport; the panel screenshot is the mobile layout. No real phone or
+  Firefox/Safari test.
+
+---
+
 Report date: 25 December 2026
 Repository: https://github.com/momoh-lang/my-portfolio
 Live site: https://momoh-lang.github.io/my-portfolio/

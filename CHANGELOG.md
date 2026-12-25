@@ -1,5 +1,15 @@
 # Changelog
 
+## 25 December 2026 — Design correction
+
+- The light gallery, theme switch and 3D identity core were rejected in review.
+- Restored the dark room hero, previous top bar, alternating project rows and contact
+  from `e8232fe`.
+- Kept the Three.js voxel `M` opening (about 3.85 s, reduced-motion skip).
+- Kept the lazy Spacekit band loading.
+- Preserved the full reference-led version on local branch `backup/reference-v3`.
+- Removed the theme controller, hero sculpture and contour component from the build.
+
 ## 25 December 2026 — Reference-led interactive identity
 
 Built from the new 59 s TikTok reference, frame by frame (`REFERENCE_ANALYSIS.md`).

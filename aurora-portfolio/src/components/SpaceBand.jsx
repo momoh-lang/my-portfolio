@@ -23,6 +23,28 @@ export default function SpaceBand() {
     () => typeof window !== 'undefined' && window.matchMedia('(min-width: 900px)').matches
   )
   const [ready, setReady] = useState(false)
+  const [inView, setInView] = useState(false)
+  const sectionRef = useRef(null)
+
+  // Load the Spacekit chunk only when the band approaches the screen.
+  useEffect(() => {
+    const node = sectionRef.current
+    if (!node) return undefined
+    if (!('IntersectionObserver' in window)) {
+      setInView(true)
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        setInView(true)
+        observer.disconnect()
+      },
+      { rootMargin: '320px 0px' }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const query = window.matchMedia('(min-width: 900px)')
@@ -34,10 +56,10 @@ export default function SpaceBand() {
   const live = webgl && wide && !reduced
 
   return (
-    <section className="band" aria-label="A small space experiment">
+    <section className="band" aria-label="A small space experiment" ref={sectionRef}>
       <div className={`band-media ${ready ? 'is-ready' : ''}`} aria-hidden="true">
         <div className="band-sky" />
-        {live && (
+        {live && inView && (
           <Suspense fallback={null}>
             <SpaceStage onReady={() => setReady(true)} />
           </Suspense>

@@ -1,6 +1,6 @@
 # Tech stack
 
-Updated 25 December 2026.
+Updated 25 December 2026, after the design correction.
 
 ## Runtime
 
@@ -8,88 +8,68 @@ Updated 25 December 2026.
 | --- | --- | --- |
 | UI library | React | 18.3.1 |
 | Build tool | Vite | 5.4.21 |
-| 3D | Three.js | 0.169.0 |
-| Astronomy | spacekit.js | 0.1.1 |
+| 3D opening | Three.js | 0.169.0 |
+| Astronomy band | spacekit.js | 0.1.1 |
 | Styling | Plain CSS (`src/styles.css`) | — |
 | TypeScript | Not used | — |
 
 ## Dependencies
 
-`package.json` keeps only what ships:
-
 - `react`, `react-dom` — UI.
-- `three` — the voxel opening (`IntroScene`) and the hero sculpture (`HeroObject`).
-- `spacekit.js` — the lazy space band. It bundles its own Three.js 0.135.
+- `three` — only `IntroScene.jsx`, the voxel opening.
+- `spacekit.js` — the space band. It bundles its own Three.js 0.135.
 
-`@react-three/fiber`, `@react-three/drei` and `gsap` are not used and are not listed.
-
-The opening and the sculpture use a hand-written `requestAnimationFrame` loop. The
-timelines are short (one intro, one object), so a timeline library was not needed.
+No animation library. No theme library.
 
 ## Fonts
 
-Google Fonts, one request:
-
-- **Syne** 600/700/800 — display face, hero name, project names, contact poster.
-- **Space Grotesk** 300–700 — body, navigation, buttons, mobile hero name.
-- **Instrument Serif** italic — the “Developer” counterweight in About.
-- **JetBrains Mono** 400/500 — labels, numbers, status lines.
+- **Space Grotesk** — display and body.
+- **Instrument Serif** — the italic “Developer” in About.
+- **JetBrains Mono** — labels and numbers.
+- **Mrs Saint Delafield** — the hero signature.
+- **Syne** — only the small “MH” mark inside the opening overlay.
 
 ## Architecture
 
 ```
-index.html                  meta, theme bootstrap, fonts
-src/main.jsx                React root
-src/App.jsx                 page shell, intro state, scroll reveal, deep links
-src/lib/theme.js            light/dark theme, storage, View Transition switch
+index.html                  meta, fonts
+src/App.jsx                 page shell, scroll reveal, deep links
 src/components/
-  Loader.jsx                fixed opening stage, 2.9 s + 0.95 s fade
+  Loader.jsx                fixed opening overlay, 2.9 s + 0.95 s fade
   IntroScene.jsx            Three.js voxel M, brick wall, camera dolly, burst
-  Hero.jsx                  topographic hero, name, copy, actions, dark mount gate
-  HeroObject.jsx            Three.js identity core, pointer motion, pause when unseen
-  Topography.jsx            generated SVG contour fields
-  Nav.jsx                   brand, centred links, theme control, Start a project
-  Work.jsx                  stacked sticky project panels with real screenshots
-  SpaceBand.jsx             lazy, viewport-gated wrapper for Spacekit
+  Hero.jsx                  dark room photo, signature, giant name, CTAs
+  Nav.jsx                   top bar and mobile menu
+  Work.jsx                  alternating project rows, real screenshots
+  SpaceBand.jsx             lazy, viewport-gated Spacekit wrapper
   About / Services / Tech / Contact
-  Ambient.jsx               CSS light pools and motes
-  Cursor.jsx                custom pointer on fine-pointer devices
+  Ambient / Cursor
 src/space/SpaceStage.jsx    Spacekit simulation (separate chunk)
 src/lib/spaceTextures.js    Canvas-generated skybox and planet textures
 src/data/content.js         all text, links and project data
-src/styles.css              tokens, layout, themes, motion, breakpoints
+src/styles.css              tokens, layout, motion, breakpoints, intro styles
 ```
 
-## WebGL contexts
+## WebGL
 
-1. Opening: own renderer, disposed at about 3.85 s.
-2. Hero sculpture: mounted 1.05 s after the opening starts to fade, so it never
-   overlaps the opening context.
-3. Spacekit: lazy, desktop-only, second context by necessity (see
-   `SPACEKIT_INTEGRATION.md`).
-
-## Theme
-
-`html[data-theme]` is set by an inline script before first paint and by
-`lib/theme.js` after a click. Tokens cover background, ink, lines, accents, hero,
-contours and buttons. The toggle uses the View Transitions API when available and a
-CSS token transition otherwise. Reduced motion skips the reveal.
+1. Opening: one renderer, disposed when the overlay unmounts.
+2. Spacekit: a second context by necessity; it creates its own renderer. It is
+   desktop-only, lazy (loads within 320 px of the band) and stopped when offscreen or
+   hidden. Details in `SPACEKIT_INTEGRATION.md`.
 
 ## Motion
 
-- CSS transitions and keyframes for the intro overlay, hero reveal, contours,
-  ambient pools and project hover.
-- One `requestAnimationFrame` loop per 3D scene, each paused when hidden or offscreen.
-- One IntersectionObserver for scroll reveals.
-- No GSAP, no animation library.
+- CSS transitions and keyframes for the hero reveal, ambient layer, reveals and hover.
+- One short `requestAnimationFrame` loop for the opening.
+- `prefers-reduced-motion` skips the opening and the CSS motion.
 
 ## Deployment
 
 - GitHub Pages, workflow `.github/workflows/deploy.yml`.
-- Build with Bun, publish `aurora-portfolio/dist` to the branch root (`main`).
+- Build with Bun, publish `aurora-portfolio/dist` to the branch root.
 - Vite `base: '/my-portfolio/'`.
 - Live: https://momoh-lang.github.io/my-portfolio/
-- Backup branch from the first design: `backup/aurora-v1`.
+- Backup of the rejected light version: local branch `backup/reference-v3`.
+- Backup of the first Aurora design: `backup/aurora-v1`.
 
 ## Commands
 
